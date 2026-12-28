@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT TKA Matematika - SMP Ulul Albab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #1d4ed8;
+            --primary-hover: #1e40af;
+            --accent-teal: #14b8a6;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --answered-bg: #d1fae5;
+            --answered-border: #10b981;
+            --answered-text: #065f46;
+            --active-bg: #1d4ed8;
+            --active-text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-text-size-adjust: 100%;
+        }
+        body { background-color: var(--bg-color); color: var(--text-main); }
+
+        /* Format Pecahan Matematika Rapi Tanpa Library Eksternal */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            font-size: 0.88em;
+            line-height: 1.1;
+            margin: 0 3px;
+            font-weight: 600;
+        }
+        .frac-num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 4px 1px;
+        }
+        .frac-den {
+            padding: 1px 4px 0;
+        }
+
+        /* Layar Persiapan */
+        #preparationScreen {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 16px;
+        }
+        .prep-card {
+            background: var(--card-bg);
+            max-width: 640px;
+            width: 100%;
+            margin: auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .prep-top-bar { height: 6px; background: linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #1d4ed8 100%); }
+        .prep-body { padding: 34px 38px 38px; }
+        .prep-logos { display: flex; justify-content: center; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+        .prep-logo-ua { height: 68px; max-width: 100%; width: auto; object-fit: contain; }
+        .prep-logo-div { width: 1.5px; height: 46px; background: #cbd5e1; flex-shrink: 0; }
+        .prep-logo-rg { height: 40px; max-width: 100%; width: auto; object-fit: contain; }
+        .subtes-pill {
+            display: inline-block;
+            background: #f0fdfa;
+            color: #0f766e;
+            border: 1px solid #99f6e4;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .prep-card h1 { color: var(--primary-color); font-size: 23px; margin-bottom: 10px; line-height: 1.35; }
+        .rules-list {
+            text-align: left;
+            background: #f8fafc;
+            padding: 20px 22px 20px 36px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 28px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+        .rules-list li { margin-bottom: 6px; }
+        .rules-list li:last-child { margin-bottom: 0; }
+
+        /* Layar Ujian CBT */
+        #testScreen { display: none; flex-direction: column; min-height: 100vh; width: 100%; }
+        .cbt-header {
+            background: #ffffff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+        }
+        .cbt-brand-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .header-logo-ua { height: 40px; width: auto; object-fit: contain; }
+        .header-logo-rg { height: 24px; width: auto; object-fit: contain; }
+        .header-div { width: 1px; height: 26px; background: #cbd5e1; }
+        .cbt-brand { font-weight: 700; color: #0f766e; font-size: 15.5px; margin-left: 4px; }
+        
+        .timer-box {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border: 2px solid #fca5a5;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .timer-box.warning { animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .student-badge {
+            background: #eff6ff;
+            color: var(--primary-color);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #bfdbfe;
+            max-width: 340px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            line-height: 1.35;
+            text-align: center;
+        }
+        
+        .cbt-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 24px;
+            max-width: 1240px;
+            margin: 22px auto;
+            padding: 0 20px 36px;
+            width: 100%;
+            align-items: start;
+        }
+        .question-area {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px 32px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+            border: 1px solid var(--border-color);
+            min-height: 480px;
+            min-width: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .question-item { display: none; min-width: 0; width: 100%; }
+        .question-item.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed var(--border-color);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .q-number { font-size: 19px; font-weight: 700; color: var(--text-main); }
+        .topic-badge {
+            background: #f0fdfa;
+            color: #0f766e;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #99f6e4;
+            max-width: 100%;
+        }
+
+        .q-text {
+            font-size: 15.5px;
+            font-weight: 500;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            color: #111827;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .q-text p { margin-bottom: 12px; }
+        .q-text p:last-child { margin-bottom: 0; }
+        .q-list {
+            margin: 10px 0 14px 24px;
+            line-height: 1.8;
+        }
+        .q-instruction {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f766e;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            padding: 5px 10px;
+            border-radius: 6px;
+            line-height: 1.45;
+            max-width: 100%;
+        }
+        .q-image-wrap {
+            margin: 14px 0 20px;
+            text-align: center;
+        }
+        .q-image {
+            max-width: 100%;
+            max-height: 380px;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 6px;
+        }
+
+        /* Tabel Data di Dalam Soal (Soal 19 & 20) */
+        .data-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 14px 0 18px;
+        }
+        .data-table {
+            width: 100%;
+            max-width: 420px;
+            border-collapse: collapse;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .data-table th, .data-table td {
+            padding: 10px 16px;
+            border: 1px solid #cbd5e1;
+            font-size: 14.5px;
+            text-align: left;
+        }
+        .data-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .data-table tr.total-row td {
+            background: #f8fafc;
+            font-weight: 700;
+        }
+        
+        .options-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px; width: 100%; }
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafafa;
+            font-size: 15px;
+            line-height: 1.65;
+            width: 100%;
+            min-width: 0;
+        }
+        .option-label:hover { border-color: #94a3b8; background: #f8fafc; }
+        .option-label:has(input:checked) { border-color: var(--primary-color); background: #eff6ff; }
+        .option-input {
+            margin-right: 12px;
+            margin-top: 3px;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+        .option-text {
+            flex: 1;
+            min-width: 0;
+            color: var(--text-main);
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .option-label:has(input:checked) .option-text { font-weight: 600; color: var(--primary-color); }
+
+        /* Tabel Benar/Salah (Soal 5, 15, 18) */
+        .bs-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 26px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+        }
+        .bs-table { width: 100%; border-collapse: collapse; background: #ffffff; table-layout: auto; }
+        .bs-table th, .bs-table td { padding: 13px 12px; text-align: center; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+        .bs-table tr:last-child td { border-bottom: none; }
+        .bs-table th.bs-col-no, .bs-table td.bs-col-no { text-align: center; width: 46px; font-weight: 600; color: var(--text-muted); }
+        .bs-table th.bs-col-stmt, .bs-table td.bs-col-stmt { text-align: left; overflow-wrap: break-word; word-wrap: break-word; }
+        .bs-table th.bs-col-choice, .bs-table td.bs-col-choice { width: 100px; text-align: center; }
+        .bs-table th { background-color: #f8fafc; font-weight: 700; color: #334155; font-size: 14px; line-height: 1.35; }
+        .bs-table td { font-size: 14.5px; line-height: 1.6; }
+        .bs-radio { width: 22px; height: 22px; accent-color: var(--primary-color); cursor: pointer; }
+
+        .navigation-buttons {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline { background: #ffffff; border: 2px solid var(--border-color); color: var(--text-main); }
+        .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-submit { background: var(--success-color); color: white; width: 100%; justify-content: center; padding: 15px; }
+        .btn-submit:hover { background: #059669; }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .sidebar {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 84px;
+        }
+        .sidebar-title { font-size: 16px; font-weight: 700; margin-bottom: 18px; text-align: center; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-bottom: 22px; }
+        .nav-box {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.18s;
+            color: var(--text-muted);
+            background: #ffffff;
+        }
+        .nav-box:hover { border-color: var(--primary-color); }
+        .nav-box.answered { background: var(--answered-bg); border-color: var(--answered-border); color: var(--answered-text); }
+        .nav-box.active { background: var(--active-bg); border-color: var(--primary-color); color: var(--active-text); }
+
+        .legend { display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 22px; }
+        .legend-item { display: flex; align-items: center; gap: 10px; }
+        .legend-box { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #cbd5e1; }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #e5e7eb;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        #resultContainer {
+            display: none;
+            max-width: 580px;
+            width: calc(100% - 28px);
+            margin: 30px auto;
+            text-align: center;
+            background: white;
+            padding: 36px 28px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            border: 1px solid var(--border-color);
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .receipt-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin: 22px 0 26px;
+            text-align: left;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 14px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .receipt-row:last-child { border-bottom: none; }
+        .receipt-label { color: var(--text-muted); font-weight: 500; flex-shrink: 0; }
+        .receipt-val { color: var(--text-main); font-weight: 700; text-align: right; flex: 1; min-width: 140px; overflow-wrap: break-word; word-wrap: break-word; }
+        .status-pill-ok {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        .retry-box {
+            display: none;
+            max-width: 540px;
+            width: calc(100% - 28px);
+            margin: 30px auto;
+            text-align: center;
+            background: #ffffff;
+            padding: 32px 24px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            border: 1.5px solid #fca5a5;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        /* Responsif Tablet */
+        @media (max-width: 980px) {
+            .cbt-container {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 18px;
+                margin: 16px auto;
+                padding: 0 14px 28px;
+            }
+            .sidebar {
+                position: static;
+                order: 2;
+                margin-top: 4px;
+                padding: 20px;
+            }
+            .question-area {
+                order: 1;
+                padding: 24px 22px;
+                min-height: auto;
+            }
+            .nav-grid { grid-template-columns: repeat(6, 1fr); }
+            .cbt-brand { display: none; }
+        }
+
+        /* Responsif HP */
+        @media (max-width: 640px) {
+            #preparationScreen { padding: 14px 12px; }
+            .prep-body { padding: 24px 18px 26px; }
+            .prep-card h1 { font-size: 20px; }
+            .rules-list { padding: 16px 16px 16px 32px; font-size: 13.5px; }
+            .cbt-header { padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
+            .header-logo-ua { height: 34px; }
+            .header-logo-rg { height: 21px; }
+            .timer-box { font-size: 15.5px; padding: 6px 12px; }
+            .student-badge { flex-basis: 100%; max-width: 100%; font-size: 12.5px; padding: 6px 10px; }
+            .question-area { padding: 18px 15px; border-radius: 14px; }
+            .q-number { font-size: 17.5px; }
+            .q-text { font-size: 14.5px; line-height: 1.7; }
+            .option-label { padding: 12px 13px; font-size: 14px; }
+            .bs-table th, .bs-table td { padding: 10px 7px; font-size: 13.5px; }
+            .bs-table th.bs-col-no, .bs-table td.bs-col-no { width: 32px; padding: 10px 4px; }
+            .bs-table th.bs-col-choice, .bs-table td.bs-col-choice { width: 68px; min-width: 60px; padding: 10px 4px; font-size: 12.5px; }
+            .bs-radio { width: 20px; height: 20px; }
+            .navigation-buttons { gap: 10px; }
+            .navigation-buttons .btn { flex: 1; justify-content: center; padding: 12px 12px; font-size: 14px; }
+            .nav-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+            #resultContainer { padding: 26px 18px; margin: 18px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LAYAR PERSIAPAN SUBTES 2: MATEMATIKA -->
+    <div id="preparationScreen">
+        <div class="prep-card">
+            <div class="prep-top-bar"></div>
+            <div class="prep-body">
+                <div class="prep-logos">
+                    <img src="logo-smp-ulul-albab.png" alt="Logo SMP Ulul Albab" class="prep-logo-ua">
+                    <div class="prep-logo-div"></div>
+                    <img src="logo-ruangguru.png" alt="Logo Ruangguru" class="prep-logo-rg">
+                </div>
+                <div class="subtes-pill">Subtes 2 dari 2</div>
+                <h1>Subtes 2: Matematika</h1>
+                <p style="margin-bottom: 22px; color: var(--text-muted); font-size: 14.5px;">
+                    Hebat, <strong id="prepStudentName">Siswa</strong>! Subtes Bahasa Indonesia sudah selesai. Sekarang bacalah petunjuk sebelum memulai <strong>Subtes 2 (Matematika)</strong>.
+                </p>
+                
+                <ul class="rules-list">
+                    <li>✅ Subtes 2 terdiri dari <strong>30 Soal Matematika</strong>.</li>
+                    <li>✅ Waktu pengerjaan adalah <strong>75 Menit</strong> tanpa jeda.</li>
+                    <li>✅ Terdapat 3 bentuk soal: <strong>Pilihan Ganda</strong>, <strong>Pilihan Ganda Kompleks</strong> (pilih lebih dari satu jawaban benar), dan <strong>Tabel Benar / Salah</strong>.</li>
+                    <li>✅ Siapkan kertas coret-coretan dan alat tulis untuk membantumu berhitung.</li>
+                    <li>✅ <strong>TIDAK ADA PENGURANGAN NILAI</strong> untuk jawaban salah.</li>
+                    <li>⚠️ Apabila waktu habis (<strong>00:00</strong>), jawaban akan <strong>dikumpulkan secara otomatis</strong>.</li>
+                </ul>
+
+                <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 16px; font-size: 16px;" onclick="startTest()">
+                    Mulai Subtes 2: Matematika
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAYAR UTAMA CBT MATEMATIKA -->
+    <div id="testScreen">
+        <div class="cbt-header">
+            <div class="cbt-brand-wrap">
+                <img src="logo-smp-ulul-albab.png" alt="SMP Ulul Albab" class="header-logo-ua">
+                <div class="header-div"></div>
+                <img src="logo-ruangguru.png" alt="Ruangguru" class="header-logo-rg">
+                <div class="cbt-brand">Subtes 2: Matematika</div>
+            </div>
+            <div class="timer-box" id="timerBox">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span id="timeDisplay">75:00</span>
+            </div>
+            <div class="student-badge" id="studentInfoBadge">Memuat...</div>
+        </div>
+
+        <div class="cbt-container">
+            <div class="question-area">
+                <form id="formKuis" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+                </form>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-outline" id="btnPrev" onclick="navigateQuestion('prev')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg> Sebelumnya
+                    </button>
+                    <button class="btn btn-primary" id="btnNext" onclick="navigateQuestion('next')">
+                        Selanjutnya <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <h3 class="sidebar-title">Navigasi Soal (1–30)</h3>
+                
+                <div class="nav-grid" id="navGrid"></div>
+
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-box" style="background: var(--active-bg); border-color: var(--primary-color);"></div> Sedang Dibuka</div>
+                    <div class="legend-item"><div class="legend-box" style="background: var(--answered-bg); border-color: var(--answered-border);"></div> Sudah Dijawab</div>
+                    <div class="legend-item"><div class="legend-box" style="background: white;"></div> Belum Dijawab</div>
+                </div>
+
+                <button class="btn btn-submit" id="btnFinish" onclick="confirmSubmit()">Selesaikan Seluruh Ujian</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAYAR KONFIRMASI SELESAI SELURUH UJIAN (TANPA MENAMPILKAN NILAI / BENAR-SALAH) -->
+    <div id="resultContainer">
+        <div class="prep-logos" style="margin-bottom: 18px;">
+            <img src="logo-smp-ulul-albab.png" alt="Logo SMP Ulul Albab" style="height: 58px; width: auto;">
+            <div class="prep-logo-div"></div>
+            <img src="logo-ruangguru.png" alt="Logo Ruangguru" style="height: 34px; width: auto;">
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--success-color)" stroke-width="2" stroke-linecap="round" style="margin: 0 auto 14px auto; display: block;">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <h2 style="color: var(--success-color); margin-bottom: 8px;" id="resHeading">Seluruh Ujian TKA Selesai!</h2>
+        <p style="color: var(--text-muted); font-size: 14.5px; line-height: 1.65;">
+            Terima kasih! Seluruh jawaban Tryout TKA (<strong>Bahasa Indonesia &amp; Matematika</strong>) kamu telah berhasil tersimpan di sistem <strong>SMP Ulul Albab</strong>.
+        </p>
+        
+        <div class="receipt-box">
+            <div class="receipt-row">
+                <span class="receipt-label">Nama Peserta</span>
+                <span class="receipt-val" id="resNama">-</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Kelas / Sekolah</span>
+                <span class="receipt-val" id="resKelas">-</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Durasi Matematika</span>
+                <span class="receipt-val" id="resDurasi">-</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Waktu Pengumpulan</span>
+                <span class="receipt-val" id="resWaktu">-</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Status Ujian</span>
+                <span class="status-pill-ok">Semua Subtes Tersimpan</span>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="window.location.href='index.html'" style="margin: 0 auto;">Kembali ke Halaman Awal</button>
+    </div>
+
+    <!-- LAYAR KIRIM ULANG JIKA KONEKSI TERPUTUS SAAT SUBMIT -->
+    <div class="retry-box" id="retryContainer">
+        <h2 style="color: var(--danger-color); margin-bottom: 10px; font-size: 20px;">Gagal Mengirim Jawaban</h2>
+        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.65; margin-bottom: 22px;" id="retryMessage">
+            Terjadi gangguan koneksi internet saat mengirim jawaban Matematika ke server. Jawaban kamu masih tersimpan aman di perangkat ini. Pastikan internet tersambung lalu klik tombol di bawah.
+        </p>
+        <button class="btn btn-primary" onclick="processSubmission(false)" style="margin: 0 auto;">Kirim Ulang Jawaban</button>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <h3 style="color: var(--primary-color);">Mengirim Jawaban Matematika...</h3>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 10px;">Mohon tunggu sebentar, jangan tutup halaman ini.</p>
+    </div>
+
+    <script>
+        // -------------------------------------------------------------
+        // URL Google Apps Script (SAMA DENGAN index.html & halaman2.html)
+        // -------------------------------------------------------------
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzCorbDvs7DxNIQsH82KZXgoztOHA691eur6h5NT0JnRxrCorFQnNR3Xdz1Xv32ol12/exec';
+
+        const studentName = localStorage.getItem('cbt_ululalbab_nama') || 'Peserta Ujian';
+        const studentClass = localStorage.getItem('cbt_ululalbab_kelas') || 'Peserta Tryout';
+        
+        document.getElementById('prepStudentName').innerText = studentName;
+        document.getElementById('studentInfoBadge').innerText = `${studentName} | ${studentClass}`;
+
+        // Helper HTML pecahan vertikal rapi
+        function frac(num, den) {
+            return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+        }
+
+        const tabelNilaiUlanganHTML = `
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Ulangan</th><th>Banyak Siswa</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>70</td><td>4</td></tr>
+                        <tr><td>80</td><td><em>tidak terbaca</em></td></tr>
+                        <tr><td>90</td><td><em>tidak terbaca</em></td></tr>
+                        <tr><td>100</td><td>2</td></tr>
+                        <tr class="total-row"><td>Jumlah Total Siswa</td><td>20</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        // -------------------------------------------------------------
+        // DEFINISI 30 SOAL TKA MATEMATIKA SD
+        // PENTING: Urutan soal (No. 1–30) dan urutan opsi jawaban TIDAK DIACAK
+        // agar selaras 100% dengan kolom Soal 1–Soal 30 di tab 'Matematika' Spreadsheet.
+        // -------------------------------------------------------------
+        const finalQuestions = [
+            {
+                id: 1,
+                type: 'pg',
+                topic: 'Bilangan & Operasi Hitung',
+                q: '<p>Sebuah pabrik keripik singkong menerima 1 karung singkong mentah seberat 100 kg. Ternyata terdapat 4 kg singkong yang busuk sehingga harus dibuang. Sisa singkong yang bagus diolah menjadi keripik, dimana setiap 1 kg singkong dapat menghasilkan 5 bungkus keripik. Keripik-keripik tersebut kemudian akan dimasukkan ke dalam kardus dengan kapasitas tiap kardus adalah 12 bungkus.</p><p><strong>Perhitungan matematika yang tepat untuk menentukan banyak kardus yang dibutuhkan pabrik tersebut adalah ...</strong></p>',
+                options: [
+                    '(100 &minus; 4) &divide; 5 &times; 12',
+                    '(100 &minus; 4) &times; 5 &divide; 12',
+                    '(100 + 4) &times; 5 &divide; 12',
+                    '(100 &times; 4) &minus; 5 &divide; 12'
+                ],
+                ans: 1
+            },
+            {
+                id: 2,
+                type: 'pg',
+                topic: 'Bilangan & Operasi Hitung',
+                q: `<p>Desa Makmur sedang membangun pembangkit listrik ramah lingkungan untuk memenuhi kebutuhan daya sebesar 40.000 Megawatt (MW). Terdapat empat sumber energi yang digunakan. Energi Surya menyumbang 20%, Energi Air menyumbang 0,35 bagian, Energi Angin menyumbang ${frac(1, 4)} bagian, dan sisanya dipenuhi oleh Energi Gas Alam.</p><p><strong>Dari keempat sumber energi tersebut, sumber energi manakah yang menyumbang daya listrik paling besar bagi Desa Makmur?</strong></p>`,
+                options: [
+                    'Energi Surya',
+                    'Energi Air',
+                    'Energi Angin',
+                    'Energi Gas Alam'
+                ],
+                ans: 1
+            },
+            {
+                id: 3,
+                type: 'pg_kompleks',
+                topic: 'FPB, KPK & Pola Bilangan',
+                q: '<p>Di sebuah desa, pemerintah membagikan 120 karung beras berukuran 5 kg dan 90 karung beras berukuran 3 kg kepada keluarga kurang mampu. Setiap keluarga harus mendapatkan kedua jenis karung beras dengan jumlah yang sama rata dan tidak ada sisa.</p><p><strong>Manakah pernyataan yang TEPAT mengenai pembagian beras tersebut?</strong><br><span class="q-instruction">Pilihlah semua pernyataan yang tepat! Jawaban benar lebih dari satu.</span></p>',
+                options: [
+                    'Keluarga paling banyak yang bisa menerima bantuan adalah 30 keluarga.',
+                    'Setiap keluarga akan menerima 5 karung beras berukuran 5 kg.',
+                    'Setiap keluarga akan menerima 3 karung beras berukuran 3 kg.',
+                    'Total keseluruhan karung beras yang diterima tiap keluarga adalah 8 karung.'
+                ],
+                ans: [0, 2]
+            },
+            {
+                id: 4,
+                type: 'pg',
+                topic: 'Bilangan & Operasi Hitung',
+                q: '<p>Hari ini, Reni berulang tahun. Ia mentraktir 25 orang temannya makan di restoran. Sebanyak 11 orang memesan bakso sapi seharga Rp15.000,00 per mangkok, sedangkan sisanya memesan bakso ayam seharga Rp12.000,00 per mangkok. Karena memesan banyak, Reni mendapat diskon potongan harga senilai 2 mangkok bakso sapi dan 3 mangkok bakso ayam.</p><p><strong>Berapakah total harga yang harus dibayar Reni?</strong></p>',
+                options: [
+                    'Rp267.000,00',
+                    'Rp273.000,00',
+                    'Rp318.000,00',
+                    'Rp333.000,00'
+                ],
+                ans: 0
+            },
+            {
+                id: 5,
+                type: 'tabel_bs',
+                topic: 'Pengukuran & Satuan',
+                q: '<p>Ibu ingin membuat keju rumahan sederhana. Untuk membuat <strong>1 porsi keju</strong>, Ibu membutuhkan 200 ml susu segar, 20 ml cuka, dan 5 gram garam. Ibu mengecek dapur dan ternyata persediaan bahan yang ada adalah 2.000 ml susu segar, 150 ml cuka, dan 30 gram garam.</p><p><strong>Tentukan Benar atau Salah dari tiap pernyataan berikut bila Ibu ingin membuat 8 porsi keju!</strong></p>',
+                col1: 'Benar',
+                col2: 'Salah',
+                statements: [
+                    'Persediaan susu segar yang dimiliki Ibu sudah mencukupi.',
+                    'Ibu masih kekurangan cuka sebanyak 10 ml.',
+                    'Persediaan garam di dapur sudah mencukupi.',
+                    'Dengan persediaan garam yang ada, Ibu bisa membuat hingga 10 porsi keju.'
+                ],
+                ans: [0, 0, 1, 1]
+            },
+            {
+                id: 6,
+                type: 'pg_kompleks',
+                topic: 'FPB, KPK & Pola Bilangan',
+                q: '<p>Di sebuah apartemen, tiga penghuni memiliki jadwal rutin menggunakan mesin cuci koin di ruang cuci bersama. Linda mencuci setiap 6 hari sekali, Vidya setiap 8 hari sekali, dan Sari setiap 12 hari sekali. Diketahui pada tanggal 1 Agustus, mereka bertiga tidak sengaja bertemu dan mencuci baju di waktu yang bersamaan.</p><p><strong>Berdasarkan siklus hari cucian mereka, manakah pernyataan yang TEPAT?</strong><br><span class="q-instruction">Pilihlah semua pernyataan yang tepat! Jawaban benar lebih dari satu.</span></p>',
+                options: [
+                    'Linda dan Vidya akan selalu bertemu setiap 24 hari sekali.',
+                    'Ketiganya akan bertemu lagi bersama-sama pada tanggal 25 Agustus.',
+                    'Vidya dan Sari akan bertemu berdua setiap 20 hari sekali.',
+                    'Linda dan Sari akan bertemu berdua setiap 18 hari sekali.'
+                ],
+                ans: [0, 1]
+            },
+            {
+                id: 7,
+                type: 'pg',
+                topic: 'FPB, KPK & Pola Bilangan',
+                q: '<p>Di sebuah apartemen, tiga penghuni memiliki jadwal rutin menggunakan mesin cuci koin di ruang cuci bersama. Linda mencuci setiap 6 hari sekali, Vidya setiap 8 hari sekali, dan Sari setiap 12 hari sekali. Diketahui pada tanggal 1 Agustus, mereka bertiga tidak sengaja bertemu dan mencuci baju di waktu yang bersamaan.</p><p><strong>Jika mereka bertiga bertemu untuk yang kedua kalinya pada tanggal 25 Agustus, pada tanggal berapakah mereka bertiga akan bertemu untuk ketiga kalinya? (Ingat, bulan Agustus memiliki 31 hari).</strong></p>',
+                options: [
+                    '15 September',
+                    '16 September',
+                    '17 September',
+                    '18 September'
+                ],
+                ans: 3
+            },
+            {
+                id: 8,
+                type: 'pg_kompleks',
+                topic: 'Bilangan & Operasi Hitung',
+                q: '<p>Terdapat tiga buah kincir air (A, B, C) di sebuah desa. Kincir A menghasilkan daya 94 Watt per hari, Kincir B 82 Watt per hari, dan Kincir C 96 Watt per hari. Listrik tersebut disimpan di baterai selama 2 hari sebelum digunakan oleh warga. Setelah penggunaan dicatat sisa daya yang masih ada di baterai: Kincir A bersisa 42 Watt, Kincir B bersisa 13 Watt, dan Kincir C bersisa 30 Watt.</p><p><strong>Mengenai penggunaan listrik warga, manakah pernyataan yang TEPAT?</strong><br><span class="q-instruction">Pilihlah semua pernyataan yang tepat! Jawaban benar lebih dari satu.</span></p>',
+                options: [
+                    'Daya dari Kincir A yang terpakai oleh warga adalah 146 Watt.',
+                    'Daya dari Kincir B yang terpakai oleh warga lebih dari 150 Watt.',
+                    'Kincir C adalah kincir yang dayanya paling sedikit terpakai oleh warga.',
+                    'Total daya yang dihasilkan ketiga kincir dalam sehari adalah 250 Watt.'
+                ],
+                ans: [0, 1]
+            },
+            {
+                id: 9,
+                type: 'pg',
+                topic: 'Bilangan & Operasi Hitung',
+                q: '<p>Terdapat tiga buah kincir air (A, B, C) di sebuah desa. Kincir A menghasilkan daya 94 Watt per hari, Kincir B 82 Watt per hari, dan Kincir C 96 Watt per hari. Listrik tersebut disimpan di baterai selama 2 hari sebelum digunakan oleh warga. Setelah penggunaan, dicatat sisa daya yang masih ada di baterai: Kincir A bersisa 42 Watt, Kincir B bersisa 13 Watt, dan Kincir C bersisa 30 Watt.</p><p><strong>Berapakah selisih daya listrik yang terpakai antara baterai Kincir B dan Kincir A?</strong></p>',
+                options: [
+                    '5 Watt',
+                    '10 Watt',
+                    '15 Watt',
+                    '20 Watt'
+                ],
+                ans: 0
+            },
+            {
+                id: 10,
+                type: 'pg',
+                topic: 'Bilangan & Operasi Hitung',
+                q: '<p>Menjelang hari raya, Ibu membuat 3 teko besar sirup rasa melon. Setiap teko berisi penuh 2,5 liter sirup. Saat ada tamu berkunjung, sebanyak 1,2 liter sirup telah diminum. Ibu kemudian ingin menyimpan sisa sirup tersebut ke dalam botol-botol kecil berkapasitas 0,25 liter untuk dimasukkan ke lemari es.</p><p><strong>Berapa banyak botol kecil maksimal yang bisa terisi penuh oleh sisa sirup Ibu?</strong></p>',
+                options: [
+                    '24 botol',
+                    '25 botol',
+                    '26 botol',
+                    '27 botol'
+                ],
+                ans: 1
+            },
+            {
+                id: 11,
+                type: 'pg',
+                topic: 'Geometri (Keliling & Luas)',
+                q: '<p>Pak Anton memiliki kebun berbentuk gabungan persegi panjang yang terletak <strong>tepat di tepi sungai</strong> seperti ilustrasi di bawah ini. Ia berencana memagari bagian luar kebun tersebut dengan kawat anyam. Bagian kebun yang berbatasan langsung dengan sungai <strong>tidak perlu dipagari</strong>. Selain itu, ia juga menyisakan ruang selebar <strong>2 meter</strong> pada salah satu sisi untuk dipasang pintu gerbang (gerbang tidak menggunakan kawat pagar). Jika harga kawat anyam adalah Rp35.000,00 per meter, <strong>berapakah total biaya kawat yang harus dibayar Pak Anton?</strong></p>',
+                image: 'mtk-soal11-kebun.png',
+                options: [
+                    'Rp1.450.000',
+                    'Rp1.580.000',
+                    'Rp1.680.000',
+                    'Rp1.750.000'
+                ],
+                ans: 2
+            },
+            {
+                id: 12,
+                type: 'pg',
+                topic: 'Geometri (Keliling & Luas)',
+                q: `<p>Ibu membeli seloyang pizza dengan pinggiran sosis yang mengelilingi tepinya secara penuh. Pizza tersebut berbentuk lingkaran sempurna dengan panjang diameter 28 cm. Pizza itu dipotong menjadi 8 bagian dengan ukuran yang sama besar. Ibu, Ayah, dan Rina masing-masing memakan satu potong pizza, sementara Kakak memakan dua potong pizza.</p>`,
+                image: 'mtk-soal12-pizza.jpg',
+                qAfterImage: `<p><strong>Sebelum dimakan, Rina mengambil satu potong pizza miliknya. Berapakah keliling dari satu potong pizza tersebut? (Gunakan &pi; = ${frac(22, 7)})</strong></p>`,
+                options: [
+                    '11 cm',
+                    '25 cm',
+                    '39 cm',
+                    '88 cm'
+                ],
+                ans: 2
+            },
+            {
+                id: 13,
+                type: 'pg',
+                topic: 'Geometri (Keliling & Luas)',
+                q: '<p>Ibu membeli seloyang pizza dengan pinggiran sosis yang mengelilingi tepinya secara penuh. Pizza tersebut berbentuk lingkaran sempurna dengan panjang diameter 28 cm. Pizza itu dipotong menjadi 8 bagian dengan ukuran yang sama besar. Ibu, Ayah, dan Rina masing-masing memakan satu potong pizza, sementara Kakak memakan dua potong pizza.</p><p><strong>Berapakah luas area pizza yang belum dimakan (sisa)?</strong></p>',
+                image: 'mtk-soal12-pizza.jpg',
+                options: [
+                    '154 cm<sup>2</sup>',
+                    '231 cm<sup>2</sup>',
+                    '308 cm<sup>2</sup>',
+                    '616 cm<sup>2</sup>'
+                ],
+                ans: 1
+            },
+            {
+                id: 14,
+                type: 'pg',
+                topic: 'Pengukuran & Satuan',
+                q: `<p>Laboratorium IPA sekolah memiliki 3 jenis wadah silinder yang terbuat dari kaca transparan dengan ukuran berbeda untuk eksperimen volume zat cair. Wadah A, B, dan C memiliki perbandingan kapasitas total sebagai berikut:</p>
+                    <ul class="q-list">
+                        <li>Wadah A berisi penuh 1,2 liter air.</li>
+                        <li>Wadah B memiliki kapasitas total ${frac(3, 2)} kali dari kapasitas Wadah A.</li>
+                        <li>Wadah C memiliki kapasitas total 600 mililiter lebih sedikit daripada kapasitas Wadah B.</li>
+                    </ul>
+                    <p>Saat ini, Wadah A terisi penuh, Wadah B terisi ${frac(2, 3)} bagian, dan Wadah C terisi setengah bagian (${frac(1, 2)}). <strong>Berapakah jumlah total volume air di dalam ketiga wadah tersebut saat ini?</strong></p>`,
+                options: [
+                    '2.200 ml',
+                    '2.400 ml',
+                    '2.600 ml',
+                    '3.000 ml'
+                ],
+                ans: 3
+            },
+            {
+                id: 15,
+                type: 'tabel_bs',
+                topic: 'Pengukuran & Satuan',
+                q: `<p>Laboratorium IPA sekolah memiliki 3 jenis wadah silinder yang terbuat dari kaca transparan dengan ukuran berbeda untuk eksperimen volume zat cair. Wadah A, B, dan C memiliki perbandingan kapasitas total sebagai berikut:</p>
+                    <ul class="q-list">
+                        <li>Wadah A berisi penuh 1,2 liter air.</li>
+                        <li>Wadah B memiliki kapasitas total ${frac(3, 2)} kali dari kapasitas Wadah A.</li>
+                        <li>Wadah C memiliki kapasitas total 600 mililiter lebih sedikit daripada kapasitas Wadah B.</li>
+                    </ul>
+                    <p>Saat ini, Wadah A terisi penuh, Wadah B terisi ${frac(2, 3)} bagian, dan Wadah C terisi setengah bagian (${frac(1, 2)}).</p>
+                    <p><strong>Tentukan Benar atau Salah dari tiap pernyataan berikut mengenai eksperimen tersebut!</strong></p>`,
+                col1: 'Benar',
+                col2: 'Salah',
+                statements: [
+                    'Kapasitas total Wadah B adalah 1,8 liter.',
+                    'Volume air yang ada di dalam Wadah C saat ini adalah 700 ml.',
+                    'Selisih volume air antara Wadah B dan Wadah A saat ini adalah 0 ml.',
+                    'Agar Wadah C terisi penuh, diperlukan tambahan air sebanyak 600 ml lagi.'
+                ],
+                ans: [0, 1, 0, 0]
+            },
+            {
+                id: 16,
+                type: 'pg',
+                topic: 'Pengukuran & Satuan',
+                q: '<p>Pak Dodi berangkat mudik mengendarai sepeda motor dari Kota A ke Kota B sejauh 180 km. Ia berangkat pada pukul 07.15 pagi. Di tengah perjalanan, Pak Dodi beristirahat selama 15 menit untuk mengisi bahan bakar dan istirahat sejenak. Jika ia tiba di Kota B pada pukul 10.30, <strong>berapakah kecepatan rata-rata sepeda motor yang dikendarai Pak Dodi?</strong></p>',
+                options: [
+                    '50 km/jam',
+                    '55 km/jam',
+                    '60 km/jam',
+                    '65 km/jam'
+                ],
+                ans: 2
+            },
+            {
+                id: 17,
+                type: 'pg',
+                topic: 'Geometri (Keliling & Luas)',
+                q: '<p>Jimmi membeli lukisan dan ingin memajangnya di dinding. Luas bagian dinding yang kosong adalah 4.800 cm<sup>2</sup>. Terdapat 4 lukisan yang ditawarkan dengan ukuran panjang &times; lebar sebagai berikut:</p><ul class="q-list"><li>Lukisan A: 60 cm &times; 60 cm</li><li>Lukisan B: 90 cm &times; 80 cm</li><li>Lukisan C: 40 cm &times; 80 cm</li><li>Lukisan D: 40 cm &times; 40 cm</li></ul>',
+                image: 'mtk-soal17-lukisan.png',
+                qAfterImage: '<p><strong>Kombinasi lukisan manakah yang luas totalnya pas memenuhi batas ruang kosong 4.800 cm<sup>2</sup> di dinding Jimmi tanpa bersisa?</strong></p>',
+                options: [
+                    'Lukisan A dan Lukisan D',
+                    'Lukisan C dan Lukisan D',
+                    'Hanya Lukisan B saja',
+                    'Lukisan A dan Lukisan C'
+                ],
+                ans: 1
+            },
+            {
+                id: 18,
+                type: 'tabel_bs',
+                topic: 'Geometri (Keliling & Luas)',
+                q: '<p>Jimmi membeli lukisan dan ingin memajangnya di dinding. Luas bagian dinding yang kosong adalah 4.800 cm<sup>2</sup>. Terdapat 4 lukisan yang ditawarkan dengan ukuran panjang &times; lebar sebagai berikut:</p><ul class="q-list"><li>Lukisan A: 60 cm &times; 60 cm</li><li>Lukisan B: 90 cm &times; 80 cm</li><li>Lukisan C: 40 cm &times; 80 cm</li><li>Lukisan D: 40 cm &times; 40 cm</li></ul>',
+                image: 'mtk-soal17-lukisan.png',
+                qAfterImage: '<p><strong>Mengenai bingkai / pigura terluar dari lukisan-lukisan tersebut, tentukan Benar atau Salah dari tiap pernyataan berikut!</strong></p>',
+                col1: 'Benar',
+                col2: 'Salah',
+                statements: [
+                    'Keliling bingkai lukisan A sama panjangnya dengan keliling bingkai lukisan C.',
+                    'Lukisan B membutuhkan bingkai kayu yang paling panjang di antara semuanya.',
+                    'Bingkai keliling untuk lukisan D panjangnya adalah 80 cm.',
+                    'Selisih panjang bingkai antara lukisan C dan lukisan D adalah 100 cm.'
+                ],
+                ans: [0, 0, 1, 1]
+            },
+            {
+                id: 19,
+                type: 'pg',
+                topic: 'Statistika & Pengolahan Data',
+                q: `<p>Wali kelas 6 SD Pelita Bangsa mengumpulkan hasil nilai ulangan harian matematika dari 20 orang anak didiknya. Untuk mempermudah evaluasi, beliau merangkumnya ke dalam sebuah tabel. Namun sayangnya, ada bagian kertas yang terkena tumpahan air sehingga banyak siswa yang mendapat nilai 80 dan 90 tidak terbaca.</p>${tabelNilaiUlanganHTML}<p>Walaupun begitu, wali kelas tersebut mengingat bahwa <strong>nilai rata-rata (mean)</strong> ulangan matematika di kelas tersebut adalah <strong>83</strong>.</p><p><strong>Berapakah banyak siswa yang mendapatkan nilai 80 dan 90 berturut-turut?</strong></p>`,
+                options: [
+                    '6 orang dan 8 orang',
+                    '7 orang dan 7 orang',
+                    '8 orang dan 6 orang',
+                    '9 orang dan 5 orang'
+                ],
+                ans: 2
+            },
+            {
+                id: 20,
+                type: 'pg_kompleks',
+                topic: 'Statistika & Pengolahan Data',
+                q: `<p>Wali kelas 6 SD Pelita Bangsa mengumpulkan hasil nilai ulangan harian matematika dari 20 orang anak didiknya. Untuk mempermudah evaluasi, beliau merangkumnya ke dalam sebuah tabel. Namun sayangnya, ada bagian kertas yang terkena tumpahan air sehingga banyak siswa yang mendapat nilai 80 dan 90 tidak terbaca.</p>${tabelNilaiUlanganHTML}<p>Walaupun begitu, wali kelas tersebut mengingat bahwa <strong>nilai rata-rata (mean)</strong> ulangan matematika di kelas tersebut adalah <strong>83</strong>.</p><p><strong>Berdasarkan data nilai ulangan yang telah lengkap, manakah pernyataan yang BENAR?</strong><br><span class="q-instruction">Pilihlah semua pernyataan yang benar! Jawaban benar lebih dari satu.</span></p>`,
+                options: [
+                    'Modus (nilai yang paling sering muncul) dari data tersebut adalah 80.',
+                    'Terdapat tepat 8 orang siswa yang mendapatkan nilai di atas rata-rata kelas.',
+                    'Median (nilai tengah) dari keseluruhan data nilai ulangan tersebut adalah 85.',
+                    'Persentase siswa yang mendapatkan nilai terendah adalah 25%.'
+                ],
+                ans: [0, 1]
+            },
+            {
+                id: 21,
+                type: 'pg',
+                topic: 'Pengukuran & Satuan',
+                q: '<p>Pak Soleh ingin memasang selang untuk irigasi taman sejauh 86,4 meter. Ia memiliki 8 gulungan selang kecil yang masing-masing panjangnya 11 meter. Agar terhubung menjadi satu selang yang sangat panjang, ia menyambungnya dengan cara memasukkan ujung selang ke dalam selang berikutnya sedalam 7 cm.</p><p><strong>Setelah seluruh ke-8 selang tersebut berhasil tersambung satu garis lurus dan dipakai sesuai jarak yang dibutuhkan (86,4 meter), berapakah panjang kelebihan sisa selang Pak Soleh?</strong></p>',
+                options: [
+                    '110 cm',
+                    '111 cm',
+                    '121 cm',
+                    '211 cm'
+                ],
+                ans: 1
+            },
+            {
+                id: 22,
+                type: 'pg_kompleks',
+                topic: 'Pengukuran & Satuan',
+                q: '<p>Kementerian merekomendasikan batas layar gadget (<em>Screen Time</em>) yang sehat untuk anak seusia Siska adalah maksimal 2 jam pada hari sekolah (Senin–Jumat) dan 2,5 jam pada hari libur (Sabtu–Minggu). Pada hari Selasa kemarin, Ibu mencatat durasi penggunaan layar Siska: Nonton TV selama 1 jam, mengetik di Komputer 0,5 jam, YouTube di Laptop 1 jam, Main Game 2,5 jam, dan Main HP 2 jam.</p><p><strong>Manakah pernyataan yang TEPAT agar Siska kembali ke zona aman aturan <em>screen time</em>?</strong><br><span class="q-instruction">Pilihlah semua pernyataan yang tepat! Jawaban benar lebih dari satu.</span></p>',
+                options: [
+                    'Siska harus mengurangi 5 jam waktu pemakaian gadgetnya secara keseluruhan.',
+                    'Siska dapat berhenti main Game dan HP, serta tidak menggunakan Komputernya (mengurangi 0,5 jam) agar sisa 2 jam.',
+                    'Siska hanya perlu mengurangi waktu bermain HP-nya saja untuk mencapai target aman.',
+                    'Siska sama sekali tidak perlu mengurangi apa-apa karena sudah memenuhi batas aman.'
+                ],
+                ans: [0, 1]
+            },
+            {
+                id: 23,
+                type: 'pg',
+                topic: 'Statistika & Pengolahan Data',
+                q: '<p>Nilai ulangan matematika Bima selama 4 kali adalah 78, 84, 80, dan 90. <strong>Agar rata-rata nilainya menjadi 85 setelah ulangan kelima, berapa nilai yang harus diperoleh Bima pada ulangan kelima?</strong></p>',
+                options: [
+                    '88',
+                    '90',
+                    '93',
+                    '95'
+                ],
+                ans: 2
+            },
+            {
+                id: 24,
+                type: 'pg',
+                topic: 'Geometri (Keliling & Luas)',
+                q: '<p>Sebuah taman berbentuk persegi panjang berukuran 18 m &times; 12 m. Di sekeliling bagian dalamnya dibuat jalan setapak selebar 1 m. <strong>Berapa luas area taman yang ditanami rumput (bagian dalam jalan setapak)?</strong></p>',
+                options: [
+                    '160 m<sup>2</sup>',
+                    '176 m<sup>2</sup>',
+                    '196 m<sup>2</sup>',
+                    '216 m<sup>2</sup>'
+                ],
+                ans: 0
+            },
+            {
+                id: 25,
+                type: 'pg',
+                topic: 'FPB, KPK & Pola Bilangan',
+                q: '<p>Panitia bakti sosial menyiapkan 36 roti, 48 kotak susu, dan 60 buah apel untuk dibagikan sama rata ke sebanyak mungkin paket bantuan dengan jenis dan jumlah isi yang sama. <strong>Berapa banyak paket bantuan paling banyak yang dapat dibuat?</strong></p>',
+                options: [
+                    '6 paket',
+                    '12 paket',
+                    '18 paket',
+                    '24 paket'
+                ],
+                ans: 1
+            },
+            {
+                id: 26,
+                type: 'pg',
+                topic: 'Bilangan & Operasi Hitung',
+                q: `<p>Ibu memiliki 3${frac(1, 2)} kg gula pasir. Gula tersebut akan dimasukkan ke dalam kantong plastik kecil, masing-masing berisi ${frac(1, 2)} kg. <strong>Jika 2 kantong diberikan kepada tetangga, berapa sisa kantong gula yang dimiliki Ibu?</strong></p>`,
+                options: [
+                    '4 kantong',
+                    '5 kantong',
+                    '6 kantong',
+                    '7 kantong'
+                ],
+                ans: 1
+            },
+            {
+                id: 27,
+                type: 'pg',
+                topic: 'Bilangan & Operasi Hitung',
+                q: '<p>Sebuah toko alat tulis memberikan potongan harga 20% untuk satu kotak pensil seharga Rp25.000,00. Rani membeli 2 kotak pensil dengan potongan harga tersebut. <strong>Berapa total uang yang harus dibayar Rani?</strong></p>',
+                options: [
+                    'Rp40.000,00',
+                    'Rp45.000,00',
+                    'Rp55.000,00',
+                    'Rp60.000,00'
+                ],
+                ans: 0
+            },
+            {
+                id: 28,
+                type: 'pg',
+                topic: 'Geometri (Keliling & Luas)',
+                q: `<p>Sebuah taman berbentuk persegi dengan panjang sisi 14 meter. Di tengah-tengah taman tersebut terdapat kolam ikan berbentuk lingkaran dengan diameter 14 meter. Di luar kolam, seluruh permukaan taman ditanami rumput dengan biaya Rp40.000,00 per m<sup>2</sup>.</p><p><strong>Berapa total biaya yang dibutuhkan untuk menanam rumput? (&pi; = ${frac(22, 7)})</strong></p>`,
+                options: [
+                    'Rp1.540.000,00',
+                    'Rp1.580.000,00',
+                    'Rp1.680.000,00',
+                    'Rp1.960.000,00'
+                ],
+                ans: 2
+            },
+            {
+                id: 29,
+                type: 'pg',
+                topic: 'Bilangan & Operasi Hitung',
+                q: '<p>Dalam sebuah kompetisi matematika, jawaban benar mendapat skor 4, jawaban salah mendapat skor &minus;2, dan tidak dijawab mendapat skor &minus;1. Dari 40 soal yang diberikan, Dini menjawab benar 28 soal dan tidak menjawab 5 soal. <strong>Jika total skor minimal untuk lolos ke babak final adalah 90, manakah pernyataan yang tepat tentang hasil Dini?</strong></p>',
+                options: [
+                    'Dini lolos karena skornya tepat 90.',
+                    'Dini lolos karena skornya 93.',
+                    'Dini tidak lolos karena skornya kurang 2 poin dari batas minimal.',
+                    'Dini tidak lolos karena skornya kurang 7 poin dari batas minimal.'
+                ],
+                ans: 1
+            },
+            {
+                id: 30,
+                type: 'pg',
+                topic: 'FPB, KPK & Pola Bilangan',
+                q: '<p>Perhatikan diagram alir mesin angka berikut:</p>',
+                image: 'mtk-soal30-diagram.png',
+                qAfterImage: '<p><strong>Jika Budi memasukkan bilangan 7 dan Dodi memasukkan bilangan 9 ke dalam mesin tersebut, berapakah selisih hasil akhir yang didapatkan oleh Budi dan Dodi?</strong></p>',
+                options: [
+                    '12',
+                    '9',
+                    '18',
+                    '15'
+                ],
+                ans: 3
+            }
+        ];
+
+        const totalQuestions = finalQuestions.length;
+        let currentIndex = 0;
+        let timerInterval;
+        const TOTAL_TIME_SEC = 75 * 60; // Durasi Subtes Matematika: 75 menit
+        let currentAnswers = {};
+
+        window.addEventListener('load', () => {
+            if (localStorage.getItem('cbt_ululalbab_mtk_endTime')) {
+                resumeTest();
+            }
+        });
+
+        function startTest() {
+            document.getElementById('preparationScreen').style.display = 'none';
+            document.getElementById('testScreen').style.display = 'flex';
+            
+            buildTestUI();
+            
+            const endTime = Date.now() + (TOTAL_TIME_SEC * 1000);
+            localStorage.setItem('cbt_ululalbab_mtk_endTime', endTime);
+            
+            startTimerInterval();
+        }
+
+        function resumeTest() {
+            document.getElementById('preparationScreen').style.display = 'none';
+            document.getElementById('testScreen').style.display = 'flex';
+            
+            buildTestUI();
+            
+            const savedAnswers = JSON.parse(localStorage.getItem('cbt_ululalbab_mtk_answers') || '{}');
+            currentAnswers = savedAnswers;
+
+            for (let i = 0; i < finalQuestions.length; i++) {
+                const ans = currentAnswers[i];
+                if (ans !== undefined && ans !== null) {
+                    if (finalQuestions[i].type === 'pg' && ans !== '') {
+                        const radio = document.getElementById(`q${i}_opt${ans}`);
+                        if (radio) radio.checked = true;
+                        document.getElementById(`nav_box_${i}`).classList.add('answered');
+                    } else if (finalQuestions[i].type === 'pg_kompleks' && Array.isArray(ans) && ans.length > 0) {
+                        ans.forEach(val => {
+                            const cb = document.getElementById(`q${i}_opt${val}`);
+                            if (cb) cb.checked = true;
+                        });
+                        document.getElementById(`nav_box_${i}`).classList.add('answered');
+                    } else if (finalQuestions[i].type === 'tabel_bs' && Array.isArray(ans) && ans.length > 0) {
+                        ans.forEach((val, statementIndex) => {
+                            if (val !== null && val !== undefined) {
+                                const radio = document.getElementById(`q${i}_stmt${statementIndex}_val${val}`);
+                                if (radio) radio.checked = true;
+                            }
+                        });
+                        let allAnswered = true;
+                        for (let k = 0; k < finalQuestions[i].statements.length; k++) {
+                            if (ans[k] === null || ans[k] === undefined) allAnswered = false;
+                        }
+                        if (allAnswered) document.getElementById(`nav_box_${i}`).classList.add('answered');
+                    }
+                }
+            }
+            startTimerInterval();
+        }
+
+        function buildTestUI() {
+            const container = document.getElementById('questionsContainer');
+            const grid = document.getElementById('navGrid');
+            
+            let htmlQuestions = '';
+            let htmlGrid = '';
+
+            finalQuestions.forEach((q, index) => {
+                const no = index + 1;
+                let answerAreaHTML = '';
+
+                if (q.type === 'pg') {
+                    let optionsHTML = '';
+                    q.options.forEach((opt, i) => {
+                        const optId = `q${index}_opt${i}`;
+                        const abjad = String.fromCharCode(65 + i);
+                        optionsHTML += `
+                            <label class="option-label" for="${optId}">
+                                <input type="radio" class="option-input" name="question_${index}" id="${optId}" value="${i}" onchange="markAnsweredPG(${index})">
+                                <span class="option-text"><strong>${abjad}.</strong> ${opt}</span>
+                            </label>
+                        `;
+                    });
+                    answerAreaHTML = `<div class="options-grid">${optionsHTML}</div>`;
+                } else if (q.type === 'pg_kompleks') {
+                    let optionsHTML = '';
+                    q.options.forEach((opt, i) => {
+                        const optId = `q${index}_opt${i}`;
+                        optionsHTML += `
+                            <label class="option-label" for="${optId}">
+                                <input type="checkbox" class="option-input" name="question_${index}" id="${optId}" value="${i}" onchange="markAnsweredKompleks(${index})">
+                                <span class="option-text"><strong>(${i + 1})</strong> ${opt}</span>
+                            </label>
+                        `;
+                    });
+                    answerAreaHTML = `<div class="options-grid">${optionsHTML}</div>`;
+                } else if (q.type === 'tabel_bs') {
+                    let rowsHTML = '';
+                    q.statements.forEach((stmt, i) => {
+                        rowsHTML += `
+                            <tr>
+                                <td class="bs-col-no">${i + 1}.</td>
+                                <td class="bs-col-stmt">${stmt}</td>
+                                <td class="bs-col-choice"><input type="radio" name="q${index}_stmt${i}" id="q${index}_stmt${i}_val0" value="0" class="bs-radio" onchange="markAnsweredTabelBS(${index})"></td>
+                                <td class="bs-col-choice"><input type="radio" name="q${index}_stmt${i}" id="q${index}_stmt${i}_val1" value="1" class="bs-radio" onchange="markAnsweredTabelBS(${index})"></td>
+                            </tr>
+                        `;
+                    });
+                    answerAreaHTML = `
+                        <div class="bs-table-wrap">
+                            <table class="bs-table">
+                                <thead>
+                                    <tr>
+                                        <th class="bs-col-no">No</th>
+                                        <th class="bs-col-stmt">Pernyataan</th>
+                                        <th class="bs-col-choice">${q.col1}</th>
+                                        <th class="bs-col-choice">${q.col2}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rowsHTML}</tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+
+                const imgHtml = q.image
+                    ? `<div class="q-image-wrap"><img src="${q.image}" class="q-image" alt="Ilustrasi Soal Matematika No. ${no}"></div>`
+                    : '';
+                const afterImgHtml = q.qAfterImage
+                    ? `<div class="q-text">${q.qAfterImage}</div>`
+                    : '';
+
+                htmlQuestions += `
+                    <div class="question-item" id="question_box_${index}">
+                        <div class="q-header">
+                            <div class="q-number">Soal No. ${no}</div>
+                            <div class="topic-badge">${q.topic}</div>
+                        </div>
+                        <div class="q-text">${q.q}</div>
+                        ${imgHtml}
+                        ${afterImgHtml}
+                        ${answerAreaHTML}
+                    </div>
+                `;
+
+                htmlGrid += `<div class="nav-box" id="nav_box_${index}" onclick="jumpToQuestion(${index})">${no}</div>`;
+            });
+
+            container.innerHTML = htmlQuestions;
+            grid.innerHTML = htmlGrid;
+            
+            showQuestion(0);
+        }
+
+        function startTimerInterval() {
+            updateTimerDisplay();
+            timerInterval = setInterval(updateTimerDisplay, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const endTime = parseInt(localStorage.getItem('cbt_ululalbab_mtk_endTime'), 10);
+            if (!endTime) return;
+
+            const timeLeft = Math.floor((endTime - Date.now()) / 1000);
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById('timeDisplay').innerText = '00:00';
+                autoSubmit();
+                return;
+            }
+            
+            if (timeLeft <= 300) {
+                document.getElementById('timerBox').classList.add('warning');
+            } else {
+                document.getElementById('timerBox').classList.remove('warning');
+            }
+
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timeDisplay').innerText =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function showQuestion(index) {
+            document.querySelectorAll('.question-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-box').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`question_box_${index}`).classList.add('active');
+            document.getElementById(`nav_box_${index}`).classList.add('active');
+            
+            currentIndex = index;
+            
+            document.getElementById('btnPrev').disabled = (currentIndex === 0);
+            document.getElementById('btnNext').disabled = (currentIndex === finalQuestions.length - 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateQuestion(dir) {
+            if (dir === 'next' && currentIndex < finalQuestions.length - 1) showQuestion(currentIndex + 1);
+            if (dir === 'prev' && currentIndex > 0) showQuestion(currentIndex - 1);
+        }
+
+        function jumpToQuestion(index) {
+            showQuestion(index);
+        }
+
+        function markAnsweredPG(index) {
+            const selected = document.querySelector(`input[name="question_${index}"]:checked`);
+            if (selected) {
+                currentAnswers[index] = selected.value;
+                document.getElementById(`nav_box_${index}`).classList.add('answered');
+                localStorage.setItem('cbt_ululalbab_mtk_answers', JSON.stringify(currentAnswers));
+            }
+        }
+
+        function markAnsweredKompleks(index) {
+            const checkedBoxes = document.querySelectorAll(`input[name="question_${index}"]:checked`);
+            const vals = [];
+            checkedBoxes.forEach(cb => vals.push(parseInt(cb.value, 10)));
+            currentAnswers[index] = vals;
+            
+            if (vals.length > 0) {
+                document.getElementById(`nav_box_${index}`).classList.add('answered');
+            } else {
+                document.getElementById(`nav_box_${index}`).classList.remove('answered');
+            }
+            localStorage.setItem('cbt_ululalbab_mtk_answers', JSON.stringify(currentAnswers));
+        }
+
+        function markAnsweredTabelBS(index) {
+            const q = finalQuestions[index];
+            const ansArray = [];
+            let allAnswered = true;
+
+            for (let i = 0; i < q.statements.length; i++) {
+                const checkedNode = document.querySelector(`input[name="q${index}_stmt${i}"]:checked`);
+                if (checkedNode) {
+                    ansArray.push(parseInt(checkedNode.value, 10));
+                } else {
+                    ansArray.push(null);
+                    allAnswered = false;
+                }
+            }
+            
+            currentAnswers[index] = ansArray;
+            
+            if (allAnswered) {
+                document.getElementById(`nav_box_${index}`).classList.add('answered');
+            } else {
+                document.getElementById(`nav_box_${index}`).classList.remove('answered');
+            }
+            localStorage.setItem('cbt_ululalbab_mtk_answers', JSON.stringify(currentAnswers));
+        }
+
+        function isQuestionUnanswered(q, ans) {
+            if (q.type === 'tabel_bs') {
+                if (!Array.isArray(ans) || ans.length < q.statements.length) return true;
+                return ans.some(v => v === null || v === undefined);
+            }
+            if (ans === undefined || ans === null) return true;
+            if (typeof ans === 'string' && ans.trim() === '') return true;
+            if (Array.isArray(ans) && ans.length === 0) return true;
+            return false;
+        }
+
+        function confirmSubmit() {
+            let unanswered = 0;
+            for (let i = 0; i < finalQuestions.length; i++) {
+                if (isQuestionUnanswered(finalQuestions[i], currentAnswers[i])) {
+                    unanswered++;
+                }
+            }
+            
+            const msg = unanswered > 0 
+                ? `Masih ada ${unanswered} soal Matematika yang belum dijawab lengkap. Yakin ingin menyelesaikan seluruh ujian?`
+                : 'Kamu sudah menjawab semua 30 soal Matematika. Yakin ingin mengumpulkan sekarang?';
+                
+            if (confirm(msg)) {
+                processSubmission(false);
+            }
+        }
+
+        function autoSubmit() {
+            // Submit otomatis tanpa pop-up pemblokir saat waktu habis
+            processSubmission(true);
+        }
+
+        function formatStudentAnswerForSheet(q, ans) {
+            if (q.type === 'pg') {
+                if (ans === undefined || ans === null || String(ans).trim() === '') return '-';
+                const idx = parseInt(ans, 10);
+                if (isNaN(idx) || idx < 0) return '-';
+                return String.fromCharCode(65 + idx);
+            }
+            if (q.type === 'pg_kompleks') {
+                if (!Array.isArray(ans) || ans.length === 0) return '-';
+                const sortedNums = ans.slice().map(v => parseInt(v, 10)).sort((a, b) => a - b).map(v => v + 1);
+                return 'Pernyataan ' + sortedNums.join(', ');
+            }
+            if (q.type === 'tabel_bs') {
+                if (!Array.isArray(ans) || ans.every(v => v === null || v === undefined)) return '-';
+                const labels = [];
+                for (let i = 0; i < q.statements.length; i++) {
+                    const v = ans[i];
+                    if (v === 0) labels.push(q.col1);
+                    else if (v === 1) labels.push(q.col2);
+                    else labels.push('-');
+                }
+                return labels.join(', ');
+            }
+            return '-';
+        }
+
+        function showCompletionScreen(durasiText, waktuText, isAutoTimeout) {
+            document.getElementById('loadingOverlay').style.display = 'none';
+            document.getElementById('retryContainer').style.display = 'none';
+            document.getElementById('resultContainer').style.display = 'block';
+            document.getElementById('resNama').innerText = studentName;
+            document.getElementById('resKelas').innerText = studentClass;
+            document.getElementById('resDurasi').innerText = durasiText;
+            document.getElementById('resWaktu').innerText = waktuText;
+
+            if (isAutoTimeout) {
+                document.getElementById('resHeading').innerText = 'Waktu Ujian Habis — Jawaban Tersimpan!';
+            }
+
+            localStorage.removeItem('cbt_ululalbab_mtk_endTime');
+            localStorage.removeItem('cbt_ululalbab_mtk_answers');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showRetryScreen(errMsg) {
+            document.getElementById('loadingOverlay').style.display = 'none';
+            document.getElementById('retryContainer').style.display = 'block';
+            if (errMsg) {
+                document.getElementById('retryMessage').innerText =
+                    'Gagal mengirim jawaban Matematika ke server (' + errMsg + '). Jawaban kamu masih tersimpan aman di perangkat ini. Periksa koneksi internet lalu klik Kirim Ulang Jawaban.';
+            }
+        }
+
+        function processSubmission(isAutoTimeout) {
+            clearInterval(timerInterval);
+            document.getElementById('testScreen').style.display = 'none';
+            document.getElementById('retryContainer').style.display = 'none';
+            document.getElementById('loadingOverlay').style.display = 'flex';
+
+            let totalCorrect = 0;
+            let totalKosong = 0;
+            const jawabanPerSoal = [];
+
+            // Daftar 5 Sub-Kompetensi TKA Matematika SD untuk Rekap Spreadsheet Guru
+            const topicList = [
+                'Bilangan & Operasi Hitung',
+                'FPB, KPK & Pola Bilangan',
+                'Pengukuran & Satuan',
+                'Geometri (Keliling & Luas)',
+                'Statistika & Pengolahan Data'
+            ];
+            const topicStats = {};
+            topicList.forEach(t => {
+                topicStats[t] = { correct: 0, total: 0 };
+            });
+
+            // Loop berurutan dari Soal No. 1 sampai Soal No. 30 (tanpa acak)
+            finalQuestions.forEach((q, index) => {
+                const ans = currentAnswers[index];
+                let isKosong = false;
+                let isCorrect = false;
+
+                jawabanPerSoal.push(formatStudentAnswerForSheet(q, ans));
+
+                if (q.type === 'tabel_bs') {
+                    if (!Array.isArray(ans) || ans.every(v => v === null || v === undefined)) {
+                        isKosong = true;
+                    } else {
+                        isCorrect = ans.length === q.ans.length && q.ans.every((val, idx) => ans[idx] === val);
+                    }
+                } else if (ans === undefined || ans === null ||
+                    (typeof ans === 'string' && String(ans).trim() === '') ||
+                    (Array.isArray(ans) && ans.length === 0)) {
+                    isKosong = true;
+                } else if (q.type === 'pg') {
+                    if (parseInt(ans, 10) === parseInt(q.ans, 10)) {
+                        isCorrect = true;
+                    }
+                } else if (q.type === 'pg_kompleks') {
+                    if (Array.isArray(ans) && Array.isArray(q.ans)) {
+                        isCorrect = ans.length === q.ans.length && q.ans.every(val => ans.includes(val));
+                    }
+                }
+
+                topicStats[q.topic].total++;
+
+                if (isKosong) {
+                    totalKosong++;
+                } else if (isCorrect) {
+                    totalCorrect++;
+                    topicStats[q.topic].correct++;
+                }
+            });
+
+            const totalSalah = totalQuestions - totalCorrect - totalKosong;
+            const finalScore = Math.round((totalCorrect / totalQuestions) * 100);
+            const tingkatSkill = finalScore >= 80 ? 'Expert' : (finalScore >= 55 ? 'Moderate' : 'Beginner');
+
+            // Hitung Durasi Pengerjaan Matematika (Tahan Refresh)
+            const endTime = parseInt(localStorage.getItem('cbt_ululalbab_mtk_endTime'), 10);
+            let timeSpentInSeconds = TOTAL_TIME_SEC;
+            if (endTime) {
+                const timeLeftNow = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+                timeSpentInSeconds = TOTAL_TIME_SEC - timeLeftNow;
+            }
+            const spentMin = Math.floor(timeSpentInSeconds / 60);
+            const spentSec = timeSpentInSeconds % 60;
+            const durasiText = `${spentMin} Menit ${spentSec} Detik`;
+            const waktuSubmit = new Date().toLocaleString('id-ID');
+
+            // Format Detail & Predikat per Sub-Kompetensi Matematika
+            const detailArr = [];
+            const kategoriTopikArr = [];
+
+            topicList.forEach(topic => {
+                const stat = topicStats[topic];
+                detailArr.push(`${topic}: ${stat.correct}/${stat.total}`);
+
+                let predikat = 'Need Improvement';
+                if (stat.total > 0) {
+                    const persentaseTopik = stat.correct / stat.total;
+                    if (persentaseTopik >= 0.8) predikat = 'Excellence';
+                    else if (persentaseTopik >= 0.5) predikat = 'Good';
+                } else {
+                    predikat = '-';
+                }
+                kategoriTopikArr.push(predikat);
+            });
+
+            const detailText = detailArr.join(' | ');
+
+            const payload = {
+                action: 'simpanHasilMatematika',
+                data: {
+                    timestamp: waktuSubmit,
+                    nama: studentName,
+                    kelas: studentClass,
+                    skor: finalScore,
+                    benar: totalCorrect,
+                    salah: totalSalah,
+                    kosong: totalKosong,
+                    tingkat_skill: tingkatSkill,
+                    durasi: durasiText,
+                    jawaban_per_soal: jawabanPerSoal,
+                    detail: detailText,
+                    kat_1: kategoriTopikArr[0],
+                    kat_2: kategoriTopikArr[1],
+                    kat_3: kategoriTopikArr[2],
+                    kat_4: kategoriTopikArr[3],
+                    kat_5: kategoriTopikArr[4]
+                }
+            };
+
+            if (!scriptURL || !scriptURL.startsWith('https://script.google.com/')) {
+                console.warn('Mode uji coba: scriptURL Apps Script belum dipasang. Menampilkan konfirmasi selesai.');
+                showCompletionScreen(durasiText, waktuSubmit, isAutoTimeout);
+                return;
+            }
+
+            fetch(scriptURL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showCompletionScreen(durasiText, waktuSubmit, isAutoTimeout);
+                } else {
+                    showRetryScreen(data.message || 'Respon server bukan success');
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                showRetryScreen('Koneksi internet terputus');
+            });
+        }
+    </script>
+</body>
+</html>

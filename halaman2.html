@@ -989,27 +989,27 @@
                     <div class="prep-logo-div"></div>
                     <img src="logo-ruangguru.png" alt="Logo Ruangguru" class="prep-logo-rg">
                 </div>
-                <h1>Tryout CBT TKA Bahasa Indonesia</h1>
+                <h1>Subtes 1: Bahasa Indonesia</h1>
                 <p style="margin-bottom: 22px; color: var(--text-muted); font-size: 14.5px;">
                     Selamat datang, <strong id="prepStudentName">Siswa</strong>. Bacalah petunjuk pengerjaan berikut
-                    sebelum memulai ujian.
+                    sebelum memulai <strong>Subtes 1 (Bahasa Indonesia)</strong>.
                 </p>
 
                 <ul class="rules-list">
-                    <li>✅ Ujian ini terdiri dari <strong>30 Soal</strong> Bahasa Indonesia berbasis teks bacaan.</li>
+                    <li>✅ Subtes 1 terdiri dari <strong>30 Soal Bahasa Indonesia</strong> berbasis teks bacaan.</li>
                     <li>✅ Waktu pengerjaan adalah <strong>75 Menit</strong> tanpa jeda.</li>
                     <li>✅ Terdapat 3 bentuk soal: <strong>Pilihan Ganda</strong>, <strong>Pilihan Ganda
                             Kompleks</strong> (pilih lebih dari satu jawaban benar), dan <strong>Tabel
                             Pernyataan</strong> (Benar/Salah atau Sesuai/Tidak Sesuai).</li>
                     <li>✅ Teks bacaan ditampilkan secara utuh pada setiap nomor soal terkait agar mudah dibaca.</li>
                     <li>✅ <strong>TIDAK ADA PENGURANGAN NILAI</strong> untuk jawaban salah.</li>
-                    <li>⚠️ Apabila waktu habis (<strong>00:00</strong>), jawaban akan <strong>dikumpulkan secara
-                            otomatis</strong>.</li>
+                    <li>⚠️ Apabila sudah selesai atau waktu habis (<strong>00:00</strong>), jawaban akan <strong>tersimpan
+                            otomatis</strong> dan kamu langsung diarahkan ke <strong>Subtes 2: Matematika</strong>.</li>
                 </ul>
 
                 <button class="btn btn-primary"
                     style="width: 100%; justify-content: center; padding: 16px; font-size: 16px;" onclick="startTest()">
-                    Mulai Ujian Sekarang
+                    Mulai Subtes 1: Bahasa Indonesia
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1027,7 +1027,7 @@
                 <img src="logo-smp-ulul-albab.png" alt="SMP Ulul Albab" class="header-logo-ua">
                 <div class="header-div"></div>
                 <img src="logo-ruangguru.png" alt="Ruangguru" class="header-logo-rg">
-                <div class="cbt-brand">TKA Bahasa Indonesia</div>
+                <div class="cbt-brand">Subtes 1: Bahasa Indonesia</div>
             </div>
             <div class="timer-box" id="timerBox">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -1083,12 +1083,12 @@
                     </div>
                 </div>
 
-                <button class="btn btn-submit" id="btnFinish" onclick="confirmSubmit()">Selesaikan Ujian</button>
+                <button class="btn btn-submit" id="btnFinish" onclick="confirmSubmit()">Selesai &amp; Lanjut ke Matematika</button>
             </div>
         </div>
     </div>
 
-    <!-- LAYAR KONFIRMASI SELESAI UJIAN (TANPA MENAMPILKAN NILAI / BENAR-SALAH) -->
+    <!-- LAYAR TRANSISI KE SUBTES 2: MATEMATIKA (TANPA MENAMPILKAN NILAI / BENAR-SALAH) -->
     <div id="resultContainer">
         <div class="prep-logos" style="margin-bottom: 18px;">
             <img src="logo-smp-ulul-albab.png" alt="Logo SMP Ulul Albab" style="height: 58px; width: auto;">
@@ -1101,10 +1101,9 @@
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
             <polyline points="22 4 12 14.01 9 11.01"></polyline>
         </svg>
-        <h2 style="color: var(--success-color); margin-bottom: 8px;">Ujian Selesai!</h2>
-        <p style="color: var(--text-muted); font-size: 14.5px; line-height: 1.65;">
-            Terima kasih, jawaban Tryout CBT TKA Bahasa Indonesia kamu telah berhasil disimpan dan dikirim ke sistem
-            <strong>SMP Ulul Albab</strong>.
+        <h2 style="color: var(--success-color); margin-bottom: 8px;" id="resHeading">Subtes 1 (Bahasa Indonesia) Selesai!</h2>
+        <p style="color: var(--text-muted); font-size: 14.5px; line-height: 1.65;" id="resDesc">
+            Jawaban Bahasa Indonesia kamu sudah berhasil tersimpan. Kamu akan otomatis dialihkan ke <strong>Subtes 2: Matematika</strong> dalam <strong id="redirectCountdown">3</strong> detik...
         </p>
 
         <div class="receipt-box">
@@ -1113,11 +1112,11 @@
                 <span class="receipt-val" id="resNama">-</span>
             </div>
             <div class="receipt-row">
-                <span class="receipt-label">Kelas</span>
+                <span class="receipt-label">Kelas / Sekolah</span>
                 <span class="receipt-val" id="resKelas">-</span>
             </div>
             <div class="receipt-row">
-                <span class="receipt-label">Durasi Pengerjaan</span>
+                <span class="receipt-label">Durasi Bahasa Indonesia</span>
                 <span class="receipt-val" id="resDurasi">-</span>
             </div>
             <div class="receipt-row">
@@ -1125,13 +1124,14 @@
                 <span class="receipt-val" id="resWaktu">-</span>
             </div>
             <div class="receipt-row">
-                <span class="receipt-label">Status Jawaban</span>
-                <span class="status-pill-ok">Tersimpan di Sistem</span>
+                <span class="receipt-label">Status Subtes 1</span>
+                <span class="status-pill-ok">Tersimpan &bull; Lanjut ke Matematika</span>
             </div>
         </div>
 
-        <button class="btn btn-primary" onclick="window.location.href='index.html'" style="margin: 0 auto;">Kembali ke
-            Halaman Awal</button>
+        <button class="btn btn-primary" onclick="window.location.href='halaman3.html'" style="margin: 0 auto;">
+            Lanjut ke Subtes 2: Matematika &rarr;
+        </button>
     </div>
 
     <!-- LAYAR KIRIM ULANG JIKA KONEKSI TERPUTUS SAAT SUBMIT -->
@@ -1985,17 +1985,17 @@
             }
 
             const msg = unanswered > 0
-                ? `Masih ada ${unanswered} soal yang belum dijawab lengkap. Yakin ingin menyelesaikan ujian?`
-                : 'Kamu sudah menjawab semua 30 soal. Yakin ingin mengumpulkan sekarang?';
+                ? `Masih ada ${unanswered} soal Bahasa Indonesia yang belum dijawab lengkap. Yakin ingin menyelesaikan Subtes 1 dan lanjut ke Matematika?`
+                : 'Kamu sudah menjawab semua 30 soal Bahasa Indonesia. Yakin ingin mengumpulkan Subtes 1 dan lanjut ke Subtes 2 (Matematika)?';
 
             if (confirm(msg)) {
-                processSubmission();
+                processSubmission(false);
             }
         }
 
         function autoSubmit() {
-            alert('Waktu pengerjaan 75 menit telah habis! Jawaban kamu akan dikumpulkan secara otomatis.');
-            processSubmission();
+            // Submit otomatis tanpa pop-up pemblokir agar langsung tersimpan & pindah ke Matematika
+            processSubmission(true);
         }
 
         function formatStudentAnswerForSheet(q, ans) {
@@ -2024,7 +2024,7 @@
             return '-';
         }
 
-        function showCompletionScreen(durasiText, waktuText) {
+        function showCompletionScreen(durasiText, waktuText, isAutoTimeout) {
             document.getElementById('loadingOverlay').style.display = 'none';
             document.getElementById('retryContainer').style.display = 'none';
             document.getElementById('resultContainer').style.display = 'block';
@@ -2033,9 +2033,25 @@
             document.getElementById('resDurasi').innerText = durasiText;
             document.getElementById('resWaktu').innerText = waktuText;
 
+            if (isAutoTimeout) {
+                document.getElementById('resHeading').innerText = 'Waktu Subtes 1 (Bahasa Indonesia) Habis!';
+            }
+
             localStorage.removeItem('cbt_ululalbab_endTime');
             localStorage.removeItem('cbt_ululalbab_answers');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Otomatis pindah ke Subtes 2: Matematika (halaman3.html) dalam 3 detik
+            let secLeft = 3;
+            const cdEl = document.getElementById('redirectCountdown');
+            const redirTimer = setInterval(() => {
+                secLeft--;
+                if (cdEl) cdEl.innerText = secLeft > 0 ? secLeft : 0;
+                if (secLeft <= 0) {
+                    clearInterval(redirTimer);
+                    window.location.href = 'halaman3.html';
+                }
+            }, 1000);
         }
 
         function showRetryScreen(errMsg) {
@@ -2047,7 +2063,7 @@
             }
         }
 
-        function processSubmission() {
+        function processSubmission(isAutoTimeout) {
             clearInterval(timerInterval);
             document.getElementById('testScreen').style.display = 'none';
             document.getElementById('retryContainer').style.display = 'none';
@@ -2148,7 +2164,7 @@
             const detailText = detailArr.join(' | ');
 
             const payload = {
-                action: 'simpanHasilTes',
+                action: 'simpanHasilIndonesia',
                 data: {
                     timestamp: waktuSubmit,
                     nama: studentName,
@@ -2171,10 +2187,10 @@
                 }
             };
 
-            // Jika URL Apps Script belum dipasang (mode uji coba lokal), tampilkan layar selesai tanpa nilai
+            // Jika URL Apps Script belum dipasang (mode uji coba lokal), langsung transisi ke halaman 3
             if (!scriptURL || !scriptURL.startsWith('https://script.google.com/')) {
-                console.warn('Mode uji coba: scriptURL Apps Script belum dipasang. Menampilkan konfirmasi selesai.');
-                showCompletionScreen(durasiText, waktuSubmit);
+                console.warn('Mode uji coba: scriptURL Apps Script belum dipasang. Melanjutkan ke halaman3.html.');
+                showCompletionScreen(durasiText, waktuSubmit, isAutoTimeout);
                 return;
             }
 
@@ -2186,7 +2202,7 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.status === 'success') {
-                        showCompletionScreen(durasiText, waktuSubmit);
+                        showCompletionScreen(durasiText, waktuSubmit, isAutoTimeout);
                     } else {
                         showRetryScreen(data.message || 'Respon server bukan success');
                     }

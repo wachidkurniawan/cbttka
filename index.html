@@ -355,15 +355,15 @@
                 </div>
             </div>
             <div class="exam-badge-row">
-                <span class="exam-pill">CBT TKA Bahasa Indonesia</span>
-                <span class="meta-pill">30 Soal &bull; 75 Menit</span>
+                <span class="exam-pill">CBT TKA &bull; B. Indonesia &amp; Matematika</span>
+                <span class="meta-pill">2 Subtes &bull; 75 Menit / Subtes</span>
             </div>
         </div>
 
         <div class="card-content">
             <div class="greeting-box">
                 <h1>Halo, Selamat Datang! 👋</h1>
-                <p>Selamat mengikuti <strong>Tryout Tes Kemampuan Akademik (TKA) Bahasa Indonesia</strong> bersama
+                <p>Selamat mengikuti <strong>Tryout Tes Kemampuan Akademik (TKA) Bahasa Indonesia &amp; Matematika</strong> bersama
                     <strong>SMP Ulul Albab</strong> dan <strong>Ruangguru</strong>. Yuk, isi data dirimu di bawah ini
                     sebelum mulai mengerjakan soal!</p>
             </div>
@@ -407,7 +407,7 @@
                 </div>
 
                 <button type="submit" class="btn-submit" id="btnSubmit">
-                    <span>Lanjut ke Tes Bahasa Indonesia</span>
+                    <span>Lanjut ke Subtes 1: Bahasa Indonesia</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                         style="flex-shrink: 0;">
@@ -457,11 +457,13 @@
                 }
             };
 
-            // Simpan identitas peserta untuk Halaman 2 & reset sesi sebelumnya jika ganti peserta
+            // Simpan identitas peserta untuk Halaman 2 & 3, lalu reset sesi sebelumnya jika ganti peserta
             localStorage.setItem('cbt_ululalbab_nama', namaVal);
             localStorage.setItem('cbt_ululalbab_kelas', infoKelasSekolah);
             localStorage.removeItem('cbt_ululalbab_endTime');
             localStorage.removeItem('cbt_ululalbab_answers');
+            localStorage.removeItem('cbt_ululalbab_mtk_endTime');
+            localStorage.removeItem('cbt_ululalbab_mtk_answers');
 
             // Jika URL Apps Script belum diisi (mode uji coba lokal), langsung arahkan ke halaman 2
             if (!scriptURL || !scriptURL.startsWith('https://script.google.com/')) {
@@ -491,7 +493,7 @@
 
                     setTimeout(() => {
                         btnSubmit.disabled = false;
-                        btnText.innerText = 'Lanjut ke Tes Bahasa Indonesia';
+                        btnText.innerText = 'Lanjut ke Subtes 1: Bahasa Indonesia';
                         btnIcon.style.display = 'block';
                     }, 3000);
                 });
