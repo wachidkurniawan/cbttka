@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biodata Peserta - CBT TKA Bahasa Indonesia SMP Ulul Albab</title>
+    <title>Biodata Peserta - CBT TKA Madrasah Tsanawiyah Masjid Al Akbar</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,7 +92,7 @@
             max-width: 100%;
         }
 
-        .logo-ulul-albab {
+        .logo-sekolah {
             height: 84px;
             max-width: 100%;
             width: auto;
@@ -296,7 +296,7 @@
                 gap: 14px;
             }
 
-            .logo-ulul-albab {
+            .logo-sekolah {
                 height: 64px;
             }
 
@@ -343,11 +343,11 @@
     <div class="card-container">
         <div class="top-accent-bar"></div>
 
-        <!-- Header Kolaborasi Logo SMP Ulul Albab & Ruangguru -->
+        <!-- Header Kolaborasi Logo Madrasah Tsanawiyah Masjid Al Akbar & Ruangguru -->
         <div class="brand-header">
             <div class="logos-wrapper">
                 <div class="logo-box">
-                    <img src="logo-smp-ulul-albab.png" alt="Logo SMP Ulul Albab" class="logo-ulul-albab">
+                    <img src="logo-mts-al-akbar.png" alt="Logo Madrasah Tsanawiyah Masjid Al Akbar" class="logo-sekolah">
                 </div>
                 <div class="logo-divider" aria-hidden="true"></div>
                 <div class="logo-box">
@@ -364,7 +364,7 @@
             <div class="greeting-box">
                 <h1>Halo, Selamat Datang! 👋</h1>
                 <p>Selamat mengikuti <strong>Tryout Tes Kemampuan Akademik (TKA) Bahasa Indonesia &amp; Matematika</strong> bersama
-                    <strong>SMP Ulul Albab</strong> dan <strong>Ruangguru</strong>. Yuk, isi data dirimu di bawah ini
+                    <strong>Madrasah Tsanawiyah Masjid Al Akbar</strong> dan <strong>Ruangguru</strong>. Yuk, isi data dirimu di bawah ini
                     sebelum mulai mengerjakan soal!</p>
             </div>
 
@@ -379,7 +379,7 @@
                 <div class="form-group">
                     <label for="asalSekolah">2. Asal Sekolah (SD / MI) <span class="req-star">*</span></label>
                     <input type="text" id="asalSekolah" name="asalSekolah" class="form-control"
-                        placeholder="Contoh: SDN 1 Taman / MI ..." required>
+                        placeholder="Contoh: SDN 1 Surabaya / MI ..." required>
                 </div>
 
                 <div class="form-group">
@@ -421,8 +421,49 @@
     </div>
 
     <script>
-        document.getElementById('formBiodata').addEventListener('submit', function (e) {
+        let isSubmittingBio = false;
+
+        async function fetchWithRetry(url, payload, maxAttempts, onRetry) {
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 25000);
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+                    const text = await response.text();
+                    let parsed;
+                    try {
+                        parsed = JSON.parse(text);
+                    } catch (_) {
+                        throw new Error('Server sedang padat');
+                    }
+                    if (parsed && parsed.status === 'success') {
+                        return parsed;
+                    }
+                    throw new Error((parsed && parsed.message) ? parsed.message : 'Respon bukan success');
+                } catch (err) {
+                    clearTimeout(timeoutId);
+                    if (attempt >= maxAttempts) {
+                        throw err;
+                    }
+                    const baseDelay = Math.min(2000 * attempt, 12000);
+                    const jitter = Math.floor(Math.random() * 2500);
+                    const waitMs = baseDelay + jitter;
+                    if (onRetry) onRetry(attempt + 1, maxAttempts);
+                    await new Promise(resolve => setTimeout(resolve, waitMs));
+                }
+            }
+        }
+
+        document.getElementById('formBiodata').addEventListener('submit', async function (e) {
             e.preventDefault();
+            if (isSubmittingBio) return;
+            isSubmittingBio = true;
 
             const btnSubmit = document.getElementById('btnSubmit');
             const btnText = btnSubmit.querySelector('span');
@@ -445,9 +486,17 @@
 
             const infoKelasSekolah = (kelasVal !== '-') ? `${kelasVal} - ${asalSekolahVal}` : asalSekolahVal;
 
+            // ID unik pengiriman agar retry otomatis tidak membuat baris duplikat
+            let bioSubId = localStorage.getItem('cbt_mtsalakbar_bio_subId');
+            if (!bioSubId) {
+                bioSubId = 'bio_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+                localStorage.setItem('cbt_mtsalakbar_bio_subId', bioSubId);
+            }
+
             const payload = {
                 action: 'simpanBiodata',
                 data: {
+                    submission_id: bioSubId,
                     timestamp: new Date().toLocaleString('id-ID'),
                     nama: namaVal,
                     kelas: kelasVal,
@@ -458,45 +507,43 @@
             };
 
             // Simpan identitas peserta untuk Halaman 2 & 3, lalu reset sesi sebelumnya jika ganti peserta
-            localStorage.setItem('cbt_ululalbab_nama', namaVal);
-            localStorage.setItem('cbt_ululalbab_kelas', infoKelasSekolah);
-            localStorage.removeItem('cbt_ululalbab_endTime');
-            localStorage.removeItem('cbt_ululalbab_answers');
-            localStorage.removeItem('cbt_ululalbab_mtk_endTime');
-            localStorage.removeItem('cbt_ululalbab_mtk_answers');
+            localStorage.setItem('cbt_mtsalakbar_nama', namaVal);
+            localStorage.setItem('cbt_mtsalakbar_kelas', infoKelasSekolah);
+            localStorage.removeItem('cbt_mtsalakbar_endTime');
+            localStorage.removeItem('cbt_mtsalakbar_answers');
+            localStorage.removeItem('cbt_mtsalakbar_indo_subId');
+            localStorage.removeItem('cbt_mtsalakbar_mtk_endTime');
+            localStorage.removeItem('cbt_mtsalakbar_mtk_answers');
+            localStorage.removeItem('cbt_mtsalakbar_mtk_subId');
 
             // Jika URL Apps Script belum diisi (mode uji coba lokal), langsung arahkan ke halaman 2
             if (!scriptURL || !scriptURL.startsWith('https://script.google.com/')) {
                 console.warn('Mode uji coba: scriptURL Apps Script belum dipasang. Melanjutkan ke halaman2.html.');
+                localStorage.removeItem('cbt_mtsalakbar_bio_subId');
                 window.location.href = 'halaman2.html';
                 return;
             }
 
-            fetch(scriptURL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8',
-                },
-                body: JSON.stringify(payload)
-            })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.status === 'success') {
-                        window.location.href = 'halaman2.html';
-                    } else {
-                        throw new Error(data.message || 'Respon bukan success');
-                    }
-                })
-                .catch(error => {
-                    console.error('Error!', error.message);
-                    btnText.innerText = 'Gagal menyimpan, Coba lagi!';
+            try {
+                // Sebaran kecil (100-600ms) agar 100 siswa yang klik bersamaan tidak menumpuk di milidetik sama
+                await new Promise(resolve => setTimeout(resolve, 100 + Math.floor(Math.random() * 500)));
 
-                    setTimeout(() => {
-                        btnSubmit.disabled = false;
-                        btnText.innerText = 'Lanjut ke Subtes 1: Bahasa Indonesia';
-                        btnIcon.style.display = 'block';
-                    }, 3000);
+                await fetchWithRetry(scriptURL, payload, 6, (nextTry, maxTry) => {
+                    btnText.innerText = `Antrean ramai, mencoba otomatis (${nextTry}/${maxTry})...`;
                 });
+
+                localStorage.removeItem('cbt_mtsalakbar_bio_subId');
+                window.location.href = 'halaman2.html';
+            } catch (error) {
+                console.error('Error!', error.message);
+                btnText.innerText = 'Gagal menyimpan, klik lagi ya!';
+                setTimeout(() => {
+                    isSubmittingBio = false;
+                    btnSubmit.disabled = false;
+                    btnText.innerText = 'Lanjut ke Subtes 1: Bahasa Indonesia';
+                    btnIcon.style.display = 'block';
+                }, 2500);
+            }
         });
     </script>
 </body>

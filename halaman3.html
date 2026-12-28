@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CBT TKA Matematika - SMP Ulul Albab</title>
+    <title>CBT TKA Matematika - Madrasah Tsanawiyah Masjid Al Akbar</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -551,7 +551,7 @@
             <div class="prep-top-bar"></div>
             <div class="prep-body">
                 <div class="prep-logos">
-                    <img src="logo-smp-ulul-albab.png" alt="Logo SMP Ulul Albab" class="prep-logo-ua">
+                    <img src="logo-mts-al-akbar.png" alt="Logo Madrasah Tsanawiyah Masjid Al Akbar" class="prep-logo-ua">
                     <div class="prep-logo-div"></div>
                     <img src="logo-ruangguru.png" alt="Logo Ruangguru" class="prep-logo-rg">
                 </div>
@@ -582,7 +582,7 @@
     <div id="testScreen">
         <div class="cbt-header">
             <div class="cbt-brand-wrap">
-                <img src="logo-smp-ulul-albab.png" alt="SMP Ulul Albab" class="header-logo-ua">
+                <img src="logo-mts-al-akbar.png" alt="Madrasah Tsanawiyah Masjid Al Akbar" class="header-logo-ua">
                 <div class="header-div"></div>
                 <img src="logo-ruangguru.png" alt="Ruangguru" class="header-logo-rg">
                 <div class="cbt-brand">Subtes 2: Matematika</div>
@@ -629,7 +629,7 @@
     <!-- LAYAR KONFIRMASI SELESAI SELURUH UJIAN (TANPA MENAMPILKAN NILAI / BENAR-SALAH) -->
     <div id="resultContainer">
         <div class="prep-logos" style="margin-bottom: 18px;">
-            <img src="logo-smp-ulul-albab.png" alt="Logo SMP Ulul Albab" style="height: 58px; width: auto;">
+            <img src="logo-mts-al-akbar.png" alt="Logo Madrasah Tsanawiyah Masjid Al Akbar" style="height: 58px; width: auto;">
             <div class="prep-logo-div"></div>
             <img src="logo-ruangguru.png" alt="Logo Ruangguru" style="height: 34px; width: auto;">
         </div>
@@ -638,7 +638,7 @@
         </svg>
         <h2 style="color: var(--success-color); margin-bottom: 8px;" id="resHeading">Seluruh Ujian TKA Selesai!</h2>
         <p style="color: var(--text-muted); font-size: 14.5px; line-height: 1.65;">
-            Terima kasih! Seluruh jawaban Tryout TKA (<strong>Bahasa Indonesia &amp; Matematika</strong>) kamu telah berhasil tersimpan di sistem <strong>SMP Ulul Albab</strong>.
+            Terima kasih! Seluruh jawaban Tryout TKA (<strong>Bahasa Indonesia &amp; Matematika</strong>) kamu telah berhasil tersimpan di sistem <strong>Madrasah Tsanawiyah Masjid Al Akbar</strong>.
         </p>
         
         <div class="receipt-box">
@@ -679,8 +679,8 @@
     <!-- LOADING OVERLAY -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="spinner"></div>
-        <h3 style="color: var(--primary-color);">Mengirim Jawaban Matematika...</h3>
-        <p style="color: var(--text-muted); font-size: 14px; margin-top: 10px;">Mohon tunggu sebentar, jangan tutup halaman ini.</p>
+        <h3 style="color: var(--primary-color);" id="loadingTitle">Mengirim Jawaban Matematika...</h3>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 10px;" id="loadingDesc">Mohon tunggu sebentar, jangan tutup halaman ini.</p>
     </div>
 
     <script>
@@ -689,8 +689,8 @@
         // -------------------------------------------------------------
         const scriptURL = 'https://script.google.com/macros/s/AKfycbzCorbDvs7DxNIQsH82KZXgoztOHA691eur6h5NT0JnRxrCorFQnNR3Xdz1Xv32ol12/exec';
 
-        const studentName = localStorage.getItem('cbt_ululalbab_nama') || 'Peserta Ujian';
-        const studentClass = localStorage.getItem('cbt_ululalbab_kelas') || 'Peserta Tryout';
+        const studentName = localStorage.getItem('cbt_mtsalakbar_nama') || 'Peserta Ujian';
+        const studentClass = localStorage.getItem('cbt_mtsalakbar_kelas') || 'Peserta Tryout';
         
         document.getElementById('prepStudentName').innerText = studentName;
         document.getElementById('studentInfoBadge').innerText = `${studentName} | ${studentClass}`;
@@ -1151,7 +1151,7 @@
         let currentAnswers = {};
 
         window.addEventListener('load', () => {
-            if (localStorage.getItem('cbt_ululalbab_mtk_endTime')) {
+            if (localStorage.getItem('cbt_mtsalakbar_mtk_endTime')) {
                 resumeTest();
             }
         });
@@ -1163,7 +1163,7 @@
             buildTestUI();
             
             const endTime = Date.now() + (TOTAL_TIME_SEC * 1000);
-            localStorage.setItem('cbt_ululalbab_mtk_endTime', endTime);
+            localStorage.setItem('cbt_mtsalakbar_mtk_endTime', endTime);
             
             startTimerInterval();
         }
@@ -1174,7 +1174,7 @@
             
             buildTestUI();
             
-            const savedAnswers = JSON.parse(localStorage.getItem('cbt_ululalbab_mtk_answers') || '{}');
+            const savedAnswers = JSON.parse(localStorage.getItem('cbt_mtsalakbar_mtk_answers') || '{}');
             currentAnswers = savedAnswers;
 
             for (let i = 0; i < finalQuestions.length; i++) {
@@ -1308,7 +1308,7 @@
         }
 
         function updateTimerDisplay() {
-            const endTime = parseInt(localStorage.getItem('cbt_ululalbab_mtk_endTime'), 10);
+            const endTime = parseInt(localStorage.getItem('cbt_mtsalakbar_mtk_endTime'), 10);
             if (!endTime) return;
 
             const timeLeft = Math.floor((endTime - Date.now()) / 1000);
@@ -1360,7 +1360,7 @@
             if (selected) {
                 currentAnswers[index] = selected.value;
                 document.getElementById(`nav_box_${index}`).classList.add('answered');
-                localStorage.setItem('cbt_ululalbab_mtk_answers', JSON.stringify(currentAnswers));
+                localStorage.setItem('cbt_mtsalakbar_mtk_answers', JSON.stringify(currentAnswers));
             }
         }
 
@@ -1375,7 +1375,7 @@
             } else {
                 document.getElementById(`nav_box_${index}`).classList.remove('answered');
             }
-            localStorage.setItem('cbt_ululalbab_mtk_answers', JSON.stringify(currentAnswers));
+            localStorage.setItem('cbt_mtsalakbar_mtk_answers', JSON.stringify(currentAnswers));
         }
 
         function markAnsweredTabelBS(index) {
@@ -1400,7 +1400,7 @@
             } else {
                 document.getElementById(`nav_box_${index}`).classList.remove('answered');
             }
-            localStorage.setItem('cbt_ululalbab_mtk_answers', JSON.stringify(currentAnswers));
+            localStorage.setItem('cbt_mtsalakbar_mtk_answers', JSON.stringify(currentAnswers));
         }
 
         function isQuestionUnanswered(q, ans) {
@@ -1462,6 +1462,45 @@
             return '-';
         }
 
+        let isSubmitting = false;
+
+        async function fetchWithRetry(url, payload, maxAttempts, onRetry) {
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 25000);
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+                    const text = await response.text();
+                    let parsed;
+                    try {
+                        parsed = JSON.parse(text);
+                    } catch (_) {
+                        throw new Error('Server sedang padat');
+                    }
+                    if (parsed && parsed.status === 'success') {
+                        return parsed;
+                    }
+                    throw new Error((parsed && parsed.message) ? parsed.message : 'Respon server bukan success');
+                } catch (err) {
+                    clearTimeout(timeoutId);
+                    if (attempt >= maxAttempts) {
+                        throw err;
+                    }
+                    const baseDelay = Math.min(2000 * attempt, 12000);
+                    const jitter = Math.floor(Math.random() * 3000);
+                    const waitMs = baseDelay + jitter;
+                    if (onRetry) onRetry(attempt + 1, maxAttempts);
+                    await new Promise(resolve => setTimeout(resolve, waitMs));
+                }
+            }
+        }
+
         function showCompletionScreen(durasiText, waktuText, isAutoTimeout) {
             document.getElementById('loadingOverlay').style.display = 'none';
             document.getElementById('retryContainer').style.display = 'none';
@@ -1475,12 +1514,14 @@
                 document.getElementById('resHeading').innerText = 'Waktu Ujian Habis — Jawaban Tersimpan!';
             }
 
-            localStorage.removeItem('cbt_ululalbab_mtk_endTime');
-            localStorage.removeItem('cbt_ululalbab_mtk_answers');
+            localStorage.removeItem('cbt_mtsalakbar_mtk_endTime');
+            localStorage.removeItem('cbt_mtsalakbar_mtk_answers');
+            localStorage.removeItem('cbt_mtsalakbar_mtk_subId');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function showRetryScreen(errMsg) {
+            isSubmitting = false;
             document.getElementById('loadingOverlay').style.display = 'none';
             document.getElementById('retryContainer').style.display = 'block';
             if (errMsg) {
@@ -1489,11 +1530,20 @@
             }
         }
 
-        function processSubmission(isAutoTimeout) {
+        async function processSubmission(isAutoTimeout) {
+            if (isSubmitting) return;
+            isSubmitting = true;
+
             clearInterval(timerInterval);
             document.getElementById('testScreen').style.display = 'none';
             document.getElementById('retryContainer').style.display = 'none';
             document.getElementById('loadingOverlay').style.display = 'flex';
+            document.getElementById('loadingTitle').innerText = isAutoTimeout
+                ? 'Waktu Habis — Mengirim Jawaban...'
+                : 'Mengirim Jawaban Matematika...';
+            document.getElementById('loadingDesc').innerText = isAutoTimeout
+                ? 'Mengantre pengiriman otomatis agar semua peserta tersimpan dengan aman. Jangan tutup halaman ini.'
+                : 'Mohon tunggu sebentar, jangan tutup halaman ini.';
 
             let totalCorrect = 0;
             let totalKosong = 0;
@@ -1555,7 +1605,7 @@
             const tingkatSkill = finalScore >= 80 ? 'Expert' : (finalScore >= 55 ? 'Moderate' : 'Beginner');
 
             // Hitung Durasi Pengerjaan Matematika (Tahan Refresh)
-            const endTime = parseInt(localStorage.getItem('cbt_ululalbab_mtk_endTime'), 10);
+            const endTime = parseInt(localStorage.getItem('cbt_mtsalakbar_mtk_endTime'), 10);
             let timeSpentInSeconds = TOTAL_TIME_SEC;
             if (endTime) {
                 const timeLeftNow = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
@@ -1587,9 +1637,17 @@
 
             const detailText = detailArr.join(' | ');
 
+            // ID unik pengiriman (mencegah baris duplikat jika retry)
+            let mtkSubId = localStorage.getItem('cbt_mtsalakbar_mtk_subId');
+            if (!mtkSubId) {
+                mtkSubId = 'mtk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+                localStorage.setItem('cbt_mtsalakbar_mtk_subId', mtkSubId);
+            }
+
             const payload = {
                 action: 'simpanHasilMatematika',
                 data: {
+                    submission_id: mtkSubId,
                     timestamp: waktuSubmit,
                     nama: studentName,
                     kelas: studentClass,
@@ -1615,23 +1673,23 @@
                 return;
             }
 
-            fetch(scriptURL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    showCompletionScreen(durasiText, waktuSubmit, isAutoTimeout);
-                } else {
-                    showRetryScreen(data.message || 'Respon server bukan success');
-                }
-            })
-            .catch(error => {
+            try {
+                // Sebaran acak (jitter): 0.5-12 detik saat auto-submit serentak 00:00, atau 0.2-1.5 detik saat klik manual
+                const jitterDelay = isAutoTimeout
+                    ? (500 + Math.floor(Math.random() * 11500))
+                    : (200 + Math.floor(Math.random() * 1300));
+                await new Promise(resolve => setTimeout(resolve, jitterDelay));
+
+                await fetchWithRetry(scriptURL, payload, 6, (nextTry, maxTry) => {
+                    document.getElementById('loadingDesc').innerText =
+                        `Antrean server sedang ramai, mengirim ulang otomatis (${nextTry}/${maxTry})... Mohon tetap di halaman ini.`;
+                });
+
+                showCompletionScreen(durasiText, waktuSubmit, isAutoTimeout);
+            } catch (error) {
                 console.error(error);
-                showRetryScreen('Koneksi internet terputus');
-            });
+                showRetryScreen(error && error.message ? error.message : 'Koneksi internet terputus');
+            }
         }
     </script>
 </body>
