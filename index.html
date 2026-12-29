@@ -1,551 +1,147 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biodata Peserta - CBT TKA Madrasah Tsanawiyah Masjid Al Akbar</title>
-
+    <title>Portal CBT TKA - Ruangguru</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <style>
-        :root {
-            --primary-color: #1d4ed8;
-            --primary-hover: #1e40af;
-            --accent-teal: #14b8a6;
-            --bg-color: #f0f4f8;
-            --text-main: #1f2937;
-            --text-muted: #4b5563;
-            --border-color: #d1d5db;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        html,
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: hidden;
-            overflow-y: auto;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            background-image: radial-gradient(circle at top right, rgba(20, 184, 166, 0.08), transparent 40%),
-                radial-gradient(circle at bottom left, rgba(29, 78, 216, 0.08), transparent 40%);
-            color: var(--text-main);
+            background: #f0f4f8;
+            color: #1f2937;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            min-height: 100vh;
-            padding: 20px 16px;
+            padding: 36px 16px;
         }
-
-        .card-container {
-            background-color: #ffffff;
+        .container {
             width: 100%;
-            max-width: 600px;
-            border-radius: 22px;
-            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.07);
-            overflow: hidden;
-            margin: auto;
+            max-width: 680px;
+            background: #ffffff;
+            border-radius: 20px;
             border: 1px solid #e2e8f0;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
         }
-
-        .top-accent-bar {
+        .top-bar {
             height: 6px;
-            width: 100%;
             background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 50%, #14b8a6 100%);
         }
-
-        .brand-header {
+        .header {
+            padding: 28px 32px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            padding: 26px 28px 20px;
-            border-bottom: 1.5px solid #e2e8f0;
-            text-align: center;
         }
-
-        .logos-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 24px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
+        .header img {
+            height: 44px;
+            width: auto;
+            margin-bottom: 12px;
         }
-
-        .logo-box {
+        .header h1 {
+            font-size: 21px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 13.5px;
+            color: #475569;
+        }
+        .list-area {
+            padding: 24px 28px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .school-card {
             display: flex;
             align-items: center;
-            justify-content: center;
-            background: #ffffff;
-            padding: 6px 10px;
+            gap: 16px;
+            padding: 16px 18px;
+            border: 1.5px solid #e2e8f0;
             border-radius: 14px;
-            max-width: 100%;
+            text-decoration: none;
+            color: inherit;
+            background: #ffffff;
+            transition: all 0.2s ease;
         }
-
-        .logo-sekolah {
-            height: 84px;
-            max-width: 100%;
-            width: auto;
-            object-fit: contain;
-            display: block;
-        }
-
-        .logo-divider {
-            width: 1.5px;
-            height: 56px;
-            background-color: #cbd5e1;
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-
-        .logo-ruangguru {
-            height: 50px;
-            max-width: 100%;
-            width: auto;
-            object-fit: contain;
-            display: block;
-        }
-
-        .exam-badge-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .exam-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #eff6ff;
-            color: var(--primary-color);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            border: 1px solid #bfdbfe;
-            text-transform: uppercase;
-            text-align: center;
-        }
-
-        .meta-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f0fdfa;
-            color: #0f766e;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 999px;
-            border: 1px solid #99f6e4;
-            text-align: center;
-        }
-
-        .card-content {
-            padding: 28px 36px 34px;
-            overflow-wrap: break-word;
-            word-wrap: break-word;
-        }
-
-        .greeting-box {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .greeting-box h1 {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 10px;
-            line-height: 1.35;
-        }
-
-        .greeting-box p {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.65;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 7px;
-            color: var(--text-main);
-            line-height: 1.4;
-        }
-
-        .req-star {
-            color: #dc2626;
-            font-weight: 700;
-        }
-
-        .opt-tag {
-            font-size: 12px;
-            font-weight: 500;
-            color: #6b7280;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 16px;
-            font-size: 15px;
-            border: 1.5px solid var(--border-color);
-            border-radius: 10px;
-            background-color: #f9fafb;
-            transition: all 0.25s ease;
-            color: #111827;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            background-color: #ffffff;
-            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1);
-        }
-
-        .form-control::placeholder {
-            color: #9ca3af;
-        }
-
-        select.form-control {
-            appearance: none;
-            padding-right: 40px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 14px center;
-            background-size: 16px;
-            cursor: pointer;
-        }
-
-        .btn-submit {
-            width: 100%;
-            background: linear-gradient(135deg, var(--primary-color) 0%, #2563eb 100%);
-            color: #ffffff;
-            border: none;
-            padding: 15px 18px;
-            font-size: 16px;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            margin-top: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            text-align: center;
-            box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22);
-        }
-
-        .btn-submit:hover {
-            background: linear-gradient(135deg, var(--primary-hover) 0%, #1d4ed8 100%);
+        .school-card:hover {
+            border-color: #1d4ed8;
+            background: #eff6ff;
             transform: translateY(-1px);
         }
-
-        .btn-submit:active {
-            transform: scale(0.99);
+        .school-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            flex-shrink: 0;
         }
-
-        .btn-submit:disabled {
-            background: #9ca3af;
-            box-shadow: none;
-            cursor: not-allowed;
-            transform: none;
+        .school-info {
+            flex: 1;
+            min-width: 0;
         }
-
-        /* Responsif untuk Tablet & HP */
-        @media (max-width: 768px) {
-            body {
-                padding: 14px 12px;
-            }
-
-            .form-control {
-                /* 16px mencegah auto-zoom yang memotong layar di iPhone/iPad */
-                font-size: 16px;
-            }
-
-            .card-content {
-                padding: 24px 22px 28px;
-            }
+        .school-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #0f766e;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            padding: 2px 9px;
+            border-radius: 999px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
         }
-
+        .school-name {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.35;
+        }
+        .school-meta {
+            font-size: 12.5px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .arrow {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1d4ed8;
+            flex-shrink: 0;
+        }
         @media (max-width: 480px) {
-            .brand-header {
-                padding: 20px 14px 16px;
-            }
-
-            .logos-wrapper {
-                gap: 14px;
-            }
-
-            .logo-sekolah {
-                height: 64px;
-            }
-
-            .logo-ruangguru {
-                height: 38px;
-            }
-
-            .logo-divider {
-                height: 42px;
-            }
-
-            .card-content {
-                padding: 20px 16px 24px;
-            }
-
-            .greeting-box h1 {
-                font-size: 19px;
-            }
-
-            .greeting-box p {
-                font-size: 13.5px;
-            }
-
-            .btn-submit {
-                font-size: 15px;
-                padding: 14px 14px;
-            }
-        }
-
-        @media (max-width: 350px) {
-            .logo-divider {
-                display: none;
-            }
-
-            .logos-wrapper {
-                gap: 10px;
-            }
+            .header { padding: 22px 18px 18px; }
+            .list-area { padding: 18px 16px 24px; }
+            .school-card { padding: 14px; gap: 12px; }
+            .school-logo { width: 46px; height: 46px; }
+            .school-name { font-size: 14.5px; }
         }
     </style>
 </head>
-
 <body>
-
-    <div class="card-container">
-        <div class="top-accent-bar"></div>
-
-        <!-- Header Kolaborasi Logo Madrasah Tsanawiyah Masjid Al Akbar & Ruangguru -->
-        <div class="brand-header">
-            <div class="logos-wrapper">
-                <div class="logo-box">
-                    <img src="logo-mts-al-akbar.png" alt="Logo Madrasah Tsanawiyah Masjid Al Akbar" class="logo-sekolah">
-                </div>
-                <div class="logo-divider" aria-hidden="true"></div>
-                <div class="logo-box">
-                    <img src="logo-ruangguru.png" alt="Logo Ruangguru" class="logo-ruangguru">
-                </div>
-            </div>
-            <div class="exam-badge-row">
-                <span class="exam-pill">CBT TKA &bull; B. Indonesia &amp; Matematika</span>
-                <span class="meta-pill">2 Subtes &bull; 75 Menit / Subtes</span>
-            </div>
+    <div class="container">
+        <div class="top-bar"></div>
+        <div class="header">
+            <img src="sd-tka-mtsalakbar/logo-ruangguru.png" alt="Logo Ruangguru">
+            <h1>Portal Tryout CBT TKA</h1>
+            <p>Pilih halaman sekolah tujuan di bawah ini untuk memulai ujian.</p>
         </div>
-
-        <div class="card-content">
-            <div class="greeting-box">
-                <h1>Halo, Selamat Datang! 👋</h1>
-                <p>Selamat mengikuti <strong>Tryout Tes Kemampuan Akademik (TKA) Bahasa Indonesia &amp; Matematika</strong> bersama
-                    <strong>Madrasah Tsanawiyah Masjid Al Akbar</strong> dan <strong>Ruangguru</strong>. Yuk, isi data dirimu di bawah ini
-                    sebelum mulai mengerjakan soal!</p>
-            </div>
-
-            <form id="formBiodata">
-
-                <div class="form-group">
-                    <label for="nama">1. Nama Lengkap <span class="req-star">*</span></label>
-                    <input type="text" id="nama" name="nama" class="form-control"
-                        placeholder="Masukkan nama lengkap kamu" required>
+        <div class="list-area">
+            <a class="school-card" href="./sd-tka-mtsalakbar/">
+                <img class="school-logo" src="sd-tka-mtsalakbar/logo-mts-al-akbar.png" alt="Logo MTs Masjid Al Akbar">
+                <div class="school-info">
+                    <span class="school-badge">TKA SD</span>
+                    <div class="school-name">Madrasah Tsanawiyah Masjid Al Akbar</div>
+                    <div class="school-meta">Bahasa Indonesia &amp; Matematika &bull; 2 Subtes &bull; 75 Menit / Subtes</div>
                 </div>
-
-                <div class="form-group">
-                    <label for="asalSekolah">2. Asal Sekolah (SD / MI) <span class="req-star">*</span></label>
-                    <input type="text" id="asalSekolah" name="asalSekolah" class="form-control"
-                        placeholder="Contoh: SDN 1 Surabaya / MI ..." required>
-                </div>
-
-                <div class="form-group">
-                    <label for="kelas">3. Kelas <span class="opt-tag">(Pilih kelasmu)</span></label>
-                    <select id="kelas" name="kelas" class="form-control">
-                        <option value="" selected>Pilih kelas kamu saat ini...</option>
-                        <option value="Kelas 4 SD">Kelas 4 SD</option>
-                        <option value="Kelas 5 SD">Kelas 5 SD</option>
-                        <option value="Kelas 6 SD">Kelas 6 SD</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="hpOrtu">4. No HP Orang Tua / Wali <span class="opt-tag">(Boleh dikosongkan jika
-                            lupa)</span></label>
-                    <input type="tel" id="hpOrtu" name="hpOrtu" class="form-control"
-                        placeholder="Contoh: 0812xxxxxxx (Opsional)">
-                </div>
-
-                <div class="form-group">
-                    <label for="hpPribadi">5. No HP Siswa <span class="opt-tag">(Boleh dikosongkan jika tidak
-                            ada)</span></label>
-                    <input type="tel" id="hpPribadi" name="hpPribadi" class="form-control"
-                        placeholder="Contoh: 0813xxxxxxx (Opsional)">
-                </div>
-
-                <button type="submit" class="btn-submit" id="btnSubmit">
-                    <span>Lanjut ke Subtes 1: Bahasa Indonesia</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        style="flex-shrink: 0;">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
-
-            </form>
+                <span class="arrow">&rarr;</span>
+            </a>
         </div>
     </div>
-
-    <script>
-        let isSubmittingBio = false;
-
-        async function fetchWithRetry(url, payload, maxAttempts, onRetry) {
-            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 25000);
-                try {
-                    const response = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify(payload),
-                        signal: controller.signal
-                    });
-                    clearTimeout(timeoutId);
-                    const text = await response.text();
-                    let parsed;
-                    try {
-                        parsed = JSON.parse(text);
-                    } catch (_) {
-                        throw new Error('Server sedang padat');
-                    }
-                    if (parsed && parsed.status === 'success') {
-                        return parsed;
-                    }
-                    throw new Error((parsed && parsed.message) ? parsed.message : 'Respon bukan success');
-                } catch (err) {
-                    clearTimeout(timeoutId);
-                    if (attempt >= maxAttempts) {
-                        throw err;
-                    }
-                    const baseDelay = Math.min(2000 * attempt, 12000);
-                    const jitter = Math.floor(Math.random() * 2500);
-                    const waitMs = baseDelay + jitter;
-                    if (onRetry) onRetry(attempt + 1, maxAttempts);
-                    await new Promise(resolve => setTimeout(resolve, waitMs));
-                }
-            }
-        }
-
-        document.getElementById('formBiodata').addEventListener('submit', async function (e) {
-            e.preventDefault();
-            if (isSubmittingBio) return;
-            isSubmittingBio = true;
-
-            const btnSubmit = document.getElementById('btnSubmit');
-            const btnText = btnSubmit.querySelector('span');
-            const btnIcon = btnSubmit.querySelector('svg');
-
-            btnSubmit.disabled = true;
-            btnText.innerText = 'Menyimpan Data...';
-            btnIcon.style.display = 'none';
-
-            // -------------------------------------------------------------
-            // URL Google Apps Script (GANTI DENGAN URL DEPLOYMENT /exec KAMU)
-            // -------------------------------------------------------------
-            const scriptURL = 'https://script.google.com/macros/s/AKfycbzCorbDvs7DxNIQsH82KZXgoztOHA691eur6h5NT0JnRxrCorFQnNR3Xdz1Xv32ol12/exec';
-
-            const namaVal = document.getElementById('nama').value.trim();
-            const asalSekolahVal = document.getElementById('asalSekolah').value.trim();
-            const kelasVal = document.getElementById('kelas').value || '-';
-            const hpOrtuVal = document.getElementById('hpOrtu').value.trim() || '-';
-            const hpPribadiVal = document.getElementById('hpPribadi').value.trim() || '-';
-
-            const infoKelasSekolah = (kelasVal !== '-') ? `${kelasVal} - ${asalSekolahVal}` : asalSekolahVal;
-
-            // ID unik pengiriman agar retry otomatis tidak membuat baris duplikat
-            let bioSubId = localStorage.getItem('cbt_mtsalakbar_bio_subId');
-            if (!bioSubId) {
-                bioSubId = 'bio_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-                localStorage.setItem('cbt_mtsalakbar_bio_subId', bioSubId);
-            }
-
-            const payload = {
-                action: 'simpanBiodata',
-                data: {
-                    submission_id: bioSubId,
-                    timestamp: new Date().toLocaleString('id-ID'),
-                    nama: namaVal,
-                    kelas: kelasVal,
-                    asal_sekolah: asalSekolahVal,
-                    hp_ortu: hpOrtuVal,
-                    hp_pribadi: hpPribadiVal
-                }
-            };
-
-            // Simpan identitas peserta untuk Halaman 2 & 3, lalu reset sesi sebelumnya jika ganti peserta
-            localStorage.setItem('cbt_mtsalakbar_nama', namaVal);
-            localStorage.setItem('cbt_mtsalakbar_kelas', infoKelasSekolah);
-            localStorage.removeItem('cbt_mtsalakbar_endTime');
-            localStorage.removeItem('cbt_mtsalakbar_answers');
-            localStorage.removeItem('cbt_mtsalakbar_indo_subId');
-            localStorage.removeItem('cbt_mtsalakbar_mtk_endTime');
-            localStorage.removeItem('cbt_mtsalakbar_mtk_answers');
-            localStorage.removeItem('cbt_mtsalakbar_mtk_subId');
-
-            // Jika URL Apps Script belum diisi (mode uji coba lokal), langsung arahkan ke halaman 2
-            if (!scriptURL || !scriptURL.startsWith('https://script.google.com/')) {
-                console.warn('Mode uji coba: scriptURL Apps Script belum dipasang. Melanjutkan ke halaman2.html.');
-                localStorage.removeItem('cbt_mtsalakbar_bio_subId');
-                window.location.href = 'halaman2.html';
-                return;
-            }
-
-            try {
-                // Sebaran kecil (100-600ms) agar 100 siswa yang klik bersamaan tidak menumpuk di milidetik sama
-                await new Promise(resolve => setTimeout(resolve, 100 + Math.floor(Math.random() * 500)));
-
-                await fetchWithRetry(scriptURL, payload, 6, (nextTry, maxTry) => {
-                    btnText.innerText = `Antrean ramai, mencoba otomatis (${nextTry}/${maxTry})...`;
-                });
-
-                localStorage.removeItem('cbt_mtsalakbar_bio_subId');
-                window.location.href = 'halaman2.html';
-            } catch (error) {
-                console.error('Error!', error.message);
-                btnText.innerText = 'Gagal menyimpan, klik lagi ya!';
-                setTimeout(() => {
-                    isSubmittingBio = false;
-                    btnSubmit.disabled = false;
-                    btnText.innerText = 'Lanjut ke Subtes 1: Bahasa Indonesia';
-                    btnIcon.style.display = 'block';
-                }, 2500);
-            }
-        });
-    </script>
 </body>
-
 </html>
