@@ -112,87 +112,251 @@
         .rules-list li { margin-bottom: 6px; }
         .rules-list li:last-child { margin-bottom: 0; }
 
-        /* Layar Ujian CBT */
-        #testScreen { display: none; flex-direction: column; min-height: 100vh; width: 100%; }
+        /* Layar Ujian CBT — Layout Fixed Top + Scroll Mandiri Area Soal */
+        #testScreen {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            width: 100%;
+            overflow: hidden;
+            background: var(--bg-color);
+        }
+        #testScreen.blurred-cheat {
+            filter: blur(8px);
+            pointer-events: none;
+            user-select: none;
+        }
+        .cbt-top-fixed {
+            flex-shrink: 0;
+            width: 100%;
+            z-index: 60;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Baris 1: Topbar Teal ala Ruangguru (Logo, Timer Box, Nama, Tombol Kumpulkan) */
         .cbt-header {
-            background: #ffffff;
-            padding: 12px 24px;
+            background: linear-gradient(90deg, #1597a8 0%, #14b8a6 100%);
+            color: #ffffff;
+            padding: 10px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 50;
             width: 100%;
         }
-        .cbt-brand-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .header-logo-ua { height: 40px; width: auto; object-fit: contain; }
-        .header-logo-rg { height: 24px; width: auto; object-fit: contain; }
-        .header-div { width: 1px; height: 26px; background: #cbd5e1; }
-        .cbt-brand { font-weight: 700; color: #0f766e; font-size: 15.5px; margin-left: 4px; }
-        
-        .timer-box {
-            background: #fee2e2;
-            color: #b91c1c;
-            padding: 7px 14px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 17px;
+        .cbt-header-left {
             display: flex;
             align-items: center;
-            gap: 7px;
-            border: 2px solid #fca5a5;
-            transition: all 0.3s ease;
+            gap: 12px;
+            min-width: 0;
+        }
+        .cbt-brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 4px 10px;
+            border-radius: 10px;
             flex-shrink: 0;
         }
-        .timer-box.warning { animation: pulse 1s infinite; }
+        .header-logo-ua { height: 30px; width: auto; object-fit: contain; }
+        .header-logo-rg { height: 18px; width: auto; object-fit: contain; }
+        .header-div { width: 1px; height: 20px; background: #cbd5e1; }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .timer-digit {
+            background: rgba(0, 0, 0, 0.24);
+            color: #ffffff;
+            padding: 5px 8px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 15px;
+            min-width: 34px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            font-variant-numeric: tabular-nums;
+        }
+        .timer-sep {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .timer-box.warning .timer-digit {
+            background: #dc2626;
+            animation: pulse 1s infinite;
+        }
         @keyframes pulse {
             0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-            70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
 
         .student-badge {
-            background: #eff6ff;
-            color: var(--primary-color);
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-size: 13px;
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
             font-weight: 600;
-            border: 1px solid #bfdbfe;
-            max-width: 340px;
-            overflow-wrap: break-word;
-            word-wrap: break-word;
-            line-height: 1.35;
-            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            max-width: 320px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        
-        .cbt-container {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 310px;
-            gap: 24px;
-            max-width: 1240px;
-            margin: 22px auto;
-            padding: 0 20px 36px;
+        .btn-kumpulkan-top {
+            background: #ffffff;
+            color: #0f766e;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-kumpulkan-top:hover {
+            background: #f0fdfa;
+            transform: translateY(-1px);
+        }
+
+        /* Baris Nama Khusus HP (Tipis, 100% Terlihat) */
+        .mobile-student-bar {
+            display: none;
+            background: #0f766e;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 14px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .mobile-student-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+        .mobile-subtes-tag {
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        /* Baris 2: Strip Nomor Soal Horizontal + Tombol Grid 4-Titik di Kanan */
+        .cbt-navstrip {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
             width: 100%;
-            align-items: start;
+            height: 54px;
+        }
+        .nav-horizontal-scroll {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 6px 14px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .nav-horizontal-scroll::-webkit-scrollbar { display: none; }
+        .nav-circle {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            user-select: none;
+        }
+        .nav-circle:hover { border-color: #14b8a6; color: #0f766e; }
+        .nav-circle.answered {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+            font-weight: 700;
+        }
+        .nav-circle.active {
+            background: #17a2b8;
+            border-color: #17a2b8;
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(23, 162, 184, 0.35);
+            transform: scale(1.06);
+        }
+        .btn-grid-toggle {
+            width: 54px;
+            height: 100%;
+            flex-shrink: 0;
+            background: #ffffff;
+            border: none;
+            border-left: 1.5px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #334155;
+            transition: background 0.2s;
+        }
+        .btn-grid-toggle:hover { background: #f0fdfa; color: #0f766e; }
+
+        /* Area Soal yang Scroll Mandiri */
+        .cbt-scroll-body {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: 20px 18px 40px;
+        }
+        .cbt-container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
         }
         .question-area {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 30px 32px;
-            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+            padding: 28px 30px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
             border: 1px solid var(--border-color);
-            min-height: 480px;
             min-width: 0;
             width: 100%;
             display: flex;
             flex-direction: column;
             overflow-wrap: break-word;
             word-wrap: break-word;
+            user-select: none;
+            -webkit-user-select: none;
         }
         .question-item { display: none; min-width: 0; width: 100%; }
         .question-item.active { display: block; animation: fadeIn 0.3s ease; }
@@ -347,7 +511,8 @@
         .bs-table th.bs-col-no, .bs-table td.bs-col-no { text-align: center; width: 46px; font-weight: 600; color: var(--text-muted); }
         .bs-table th.bs-col-stmt, .bs-table td.bs-col-stmt { text-align: left; overflow-wrap: break-word; word-wrap: break-word; }
         .bs-table th.bs-col-choice, .bs-table td.bs-col-choice { width: 100px; text-align: center; }
-        .bs-table th { background-color: #f8fafc; font-weight: 700; color: #334155; font-size: 14px; line-height: 1.35; }
+        .bs-table th { background-color: #17a2b8; font-weight: 700; color: #ffffff; font-size: 14px; line-height: 1.35; }
+        .bs-table th.bs-col-no { color: #ffffff; }
         .bs-table td { font-size: 14.5px; line-height: 1.6; }
         .bs-radio { width: 22px; height: 22px; accent-color: var(--primary-color); cursor: pointer; }
 
@@ -379,24 +544,62 @@
         .btn-submit:hover { background: #059669; }
         .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        .sidebar {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
-            border: 1px solid var(--border-color);
-            position: sticky;
-            top: 84px;
+        /* Modal Overlay Umum (Daftar Semua Soal, Konfirmasi Submit, Peringatan Anti-Curang) */
+        .cbt-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            z-index: 900;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+            overflow-y: auto;
         }
-        .sidebar-title { font-size: 16px; font-weight: 700; margin-bottom: 18px; text-align: center; }
-        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-bottom: 22px; }
+        .cbt-modal-backdrop.open { display: flex; }
+        .cbt-modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+            margin: auto;
+            animation: fadeIn 0.2s ease;
+        }
+        .modal-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .modal-title { font-size: 16.5px; font-weight: 700; color: var(--text-main); }
+        .btn-close-modal {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-close-modal:hover { background: #e2e8f0; }
+
+        .nav-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0 18px; }
         .nav-box {
             aspect-ratio: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 50%;
             font-weight: 600;
             font-size: 14px;
             cursor: pointer;
@@ -404,13 +607,27 @@
             color: var(--text-muted);
             background: #ffffff;
         }
-        .nav-box:hover { border-color: var(--primary-color); }
-        .nav-box.answered { background: var(--answered-bg); border-color: var(--answered-border); color: var(--answered-text); }
-        .nav-box.active { background: var(--active-bg); border-color: var(--primary-color); color: var(--active-text); }
+        .nav-box:hover { border-color: #17a2b8; }
+        .nav-box.answered { background: var(--answered-bg); border-color: var(--answered-border); color: var(--answered-text); font-weight: 700; }
+        .nav-box.active { background: #17a2b8; border-color: #17a2b8; color: #ffffff; font-weight: 700; }
 
-        .legend { display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 22px; }
-        .legend-item { display: flex; align-items: center; gap: 10px; }
-        .legend-box { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #cbd5e1; }
+        .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-muted); margin-bottom: 18px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-box { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #cbd5e1; }
+
+        .cheat-modal-card { border-top: 6px solid #dc2626; text-align: center; }
+        .cheat-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            border: 1px solid #fca5a5;
+        }
+        .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
 
         .loading-overlay {
             display: none;
@@ -494,42 +711,30 @@
             word-wrap: break-word;
         }
 
-        /* Responsif Tablet */
-        @media (max-width: 980px) {
-            .cbt-container {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 18px;
-                margin: 16px auto;
-                padding: 0 14px 28px;
-            }
-            .sidebar {
-                position: static;
-                order: 2;
-                margin-top: 4px;
-                padding: 20px;
-            }
-            .question-area {
-                order: 1;
-                padding: 24px 22px;
-                min-height: auto;
-            }
-            .nav-grid { grid-template-columns: repeat(6, 1fr); }
-            .cbt-brand { display: none; }
+        /* Responsif Tablet & HP */
+        @media (max-width: 820px) {
+            .student-badge { display: none; }
+            .mobile-student-bar { display: flex; }
         }
 
-        /* Responsif HP */
         @media (max-width: 640px) {
             #preparationScreen { padding: 14px 12px; }
             .prep-body { padding: 24px 18px 26px; }
             .prep-card h1 { font-size: 20px; }
             .rules-list { padding: 16px 16px 16px 32px; font-size: 13.5px; }
-            .cbt-header { padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
-            .header-logo-ua { height: 34px; }
-            .header-logo-rg { height: 21px; }
-            .timer-box { font-size: 15.5px; padding: 6px 12px; }
-            .student-badge { flex-basis: 100%; max-width: 100%; font-size: 12.5px; padding: 6px 10px; }
-            .question-area { padding: 18px 15px; border-radius: 14px; }
-            .q-number { font-size: 17.5px; }
+            .cbt-header { padding: 8px 12px; gap: 8px; }
+            .cbt-brand-wrap { padding: 3px 7px; gap: 6px; }
+            .header-logo-ua { height: 24px; }
+            .header-logo-rg { height: 14px; }
+            .header-div { height: 16px; }
+            .timer-digit { font-size: 13.5px; padding: 4px 6px; min-width: 28px; }
+            .btn-kumpulkan-top { padding: 7px 12px; font-size: 12px; }
+            .cbt-navstrip { height: 50px; }
+            .nav-circle { width: 35px; height: 35px; min-width: 35px; font-size: 13px; }
+            .btn-grid-toggle { width: 48px; }
+            .cbt-scroll-body { padding: 12px 10px 30px; }
+            .question-area { padding: 16px 14px; border-radius: 14px; }
+            .q-number { font-size: 17px; }
             .q-text { font-size: 14.5px; line-height: 1.7; }
             .option-label { padding: 12px 13px; font-size: 14px; }
             .bs-table th, .bs-table td { padding: 10px 7px; font-size: 13.5px; }
@@ -567,6 +772,7 @@
                     <li>✅ Terdapat 3 bentuk soal: <strong>Pilihan Ganda</strong>, <strong>Pilihan Ganda Kompleks</strong> (pilih lebih dari satu jawaban benar), dan <strong>Tabel Benar / Salah</strong>.</li>
                     <li>✅ Siapkan kertas coret-coretan dan alat tulis untuk membantumu berhitung.</li>
                     <li>✅ <strong>TIDAK ADA PENGURANGAN NILAI</strong> untuk jawaban salah.</li>
+                    <li>🚫 <strong>DILARANG berpindah tab/aplikasi</strong> atau menggunakan alat bantu apa pun karena aktivitas akan <strong>terekam sistem dan dapat menyebabkan diskualifikasi</strong>.</li>
                     <li>⚠️ Apabila waktu habis (<strong>00:00</strong>), jawaban akan <strong>dikumpulkan secara otomatis</strong>.</li>
                 </ul>
 
@@ -578,51 +784,112 @@
         </div>
     </div>
 
-    <!-- LAYAR UTAMA CBT MATEMATIKA -->
+    <!-- LAYAR UTAMA CBT MATEMATIKA (HEADER & NOMOR SOAL STAY DI ATAS, HANYA SOAL YANG SCROLL) -->
     <div id="testScreen">
-        <div class="cbt-header">
-            <div class="cbt-brand-wrap">
-                <img src="logo-mts-al-akbar.png" alt="Madrasah Tsanawiyah Masjid Al Akbar" class="header-logo-ua">
-                <div class="header-div"></div>
-                <img src="logo-ruangguru.png" alt="Ruangguru" class="header-logo-rg">
-                <div class="cbt-brand">Subtes 2: Matematika</div>
+        <div class="cbt-top-fixed">
+            <div class="cbt-header">
+                <div class="cbt-header-left">
+                    <div class="cbt-brand-wrap">
+                        <img src="logo-mts-al-akbar.png" alt="Madrasah Tsanawiyah Masjid Al Akbar" class="header-logo-ua">
+                        <div class="header-div"></div>
+                        <img src="logo-ruangguru.png" alt="Ruangguru" class="header-logo-rg">
+                    </div>
+                    <div class="timer-box" id="timerBox" aria-label="Sisa Waktu">
+                        <span class="timer-digit" id="timerHour">01</span>
+                        <span class="timer-sep">:</span>
+                        <span class="timer-digit" id="timerMin">15</span>
+                        <span class="timer-sep">:</span>
+                        <span class="timer-digit" id="timerSec">00</span>
+                    </div>
+                </div>
+                <div class="student-badge" id="studentInfoBadge">Memuat...</div>
+                <button class="btn-kumpulkan-top" id="btnFinishTop" onclick="confirmSubmit()">Kumpulkan Jawaban</button>
             </div>
-            <div class="timer-box" id="timerBox">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                <span id="timeDisplay">75:00</span>
+
+            <div class="mobile-student-bar">
+                <span class="mobile-student-name" id="mobileStudentBadge">Memuat...</span>
+                <span class="mobile-subtes-tag">Subtes 2: Matematika</span>
             </div>
-            <div class="student-badge" id="studentInfoBadge">Memuat...</div>
+
+            <div class="cbt-navstrip">
+                <div class="nav-horizontal-scroll" id="navHorizontal"></div>
+                <button class="btn-grid-toggle" onclick="openGridModal()" title="Lihat Semua Nomor Soal (1–30)" aria-label="Daftar Semua Soal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="7" cy="7" r="3"></circle>
+                        <circle cx="17" cy="7" r="3"></circle>
+                        <circle cx="7" cy="17" r="3"></circle>
+                        <circle cx="17" cy="17" r="3"></circle>
+                    </svg>
+                </button>
+            </div>
         </div>
 
-        <div class="cbt-container">
-            <div class="question-area">
-                <form id="formKuis" onsubmit="return false;">
-                    <div id="questionsContainer"></div>
-                </form>
+        <div class="cbt-scroll-body" id="cbtScrollBody">
+            <div class="cbt-container">
+                <div class="question-area">
+                    <form id="formKuis" onsubmit="return false;">
+                        <div id="questionsContainer"></div>
+                    </form>
 
-                <div class="navigation-buttons">
-                    <button class="btn btn-outline" id="btnPrev" onclick="navigateQuestion('prev')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg> Sebelumnya
-                    </button>
-                    <button class="btn btn-primary" id="btnNext" onclick="navigateQuestion('next')">
-                        Selanjutnya <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </button>
+                    <div class="navigation-buttons">
+                        <button class="btn btn-outline" id="btnPrev" onclick="navigateQuestion('prev')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg> Sebelumnya
+                        </button>
+                        <button class="btn btn-primary" id="btnNext" onclick="navigateQuestion('next')">
+                            Selanjutnya <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <div class="sidebar">
-                <h3 class="sidebar-title">Navigasi Soal (1–30)</h3>
-                
-                <div class="nav-grid" id="navGrid"></div>
-
-                <div class="legend">
-                    <div class="legend-item"><div class="legend-box" style="background: var(--active-bg); border-color: var(--primary-color);"></div> Sedang Dibuka</div>
-                    <div class="legend-item"><div class="legend-box" style="background: var(--answered-bg); border-color: var(--answered-border);"></div> Sudah Dijawab</div>
-                    <div class="legend-item"><div class="legend-box" style="background: white;"></div> Belum Dijawab</div>
+    <!-- MODAL DAFTAR SEMUA SOAL (1–30) -->
+    <div class="cbt-modal-backdrop" id="gridModal" onclick="if(event.target===this) closeGridModal()">
+        <div class="cbt-modal-card">
+            <div class="modal-header-row">
+                <div>
+                    <div class="modal-title">Daftar Soal Matematika</div>
+                    <div style="font-size: 12.5px; color: var(--text-muted);" id="gridProgressText">Terjawab: 0 / 30 Soal</div>
                 </div>
-
-                <button class="btn btn-submit" id="btnFinish" onclick="confirmSubmit()">Selesaikan Seluruh Ujian</button>
+                <button class="btn-close-modal" onclick="closeGridModal()">&times;</button>
             </div>
+            <div class="nav-grid" id="navGrid"></div>
+            <div class="legend">
+                <div class="legend-item"><div class="legend-box" style="background: #17a2b8; border-color: #17a2b8;"></div> Dibuka</div>
+                <div class="legend-item"><div class="legend-box" style="background: var(--answered-bg); border-color: var(--answered-border);"></div> Dijawab</div>
+                <div class="legend-item"><div class="legend-box" style="background: #ffffff;"></div> Belum</div>
+            </div>
+            <button class="btn btn-submit" onclick="closeGridModal(); confirmSubmit();">Selesaikan Seluruh Ujian</button>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI KUMPULKAN (IN-PAGE AGAR TIDAK KELUAR FULLSCREEN) -->
+    <div class="cbt-modal-backdrop" id="submitConfirmModal">
+        <div class="cbt-modal-card">
+            <div class="modal-header-row">
+                <div class="modal-title">Selesaikan Seluruh Ujian?</div>
+                <button class="btn-close-modal" onclick="closeSubmitModal()">&times;</button>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.65;" id="submitConfirmText"></p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeSubmitModal()">Batal</button>
+                <button class="btn btn-primary" onclick="closeSubmitModal(); processSubmission(false);">Ya, Kumpulkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PERINGATAN ANTI-CHEATING (OPSI A: PERINGATAN KERAS + REKAM KE SPREADSHEET) -->
+    <div class="cbt-modal-backdrop" id="cheatWarningModal" style="z-index: 950;">
+        <div class="cbt-modal-card cheat-modal-card">
+            <span class="cheat-badge" id="cheatBadgeText">PERINGATAN PELANGGARAN</span>
+            <h3 style="color: #b91c1c; font-size: 19px; margin-bottom: 10px;" id="cheatTitle">Terdeteksi Keluar dari Halaman Ujian!</h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 20px;" id="cheatDesc">
+                Sistem mendeteksi kamu berpindah tab/aplikasi atau keluar dari mode layar penuh. Aktivitas ini otomatis terekam dan dilaporkan ke panitia ujian.
+            </p>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center; background: #dc2626;" onclick="dismissCheatWarning()">
+                Kembali ke Ujian (Mode Layar Penuh)
+            </button>
         </div>
     </div>
 
@@ -694,6 +961,7 @@
         
         document.getElementById('prepStudentName').innerText = studentName;
         document.getElementById('studentInfoBadge').innerText = `${studentName} | ${studentClass}`;
+        document.getElementById('mobileStudentBadge').innerText = `${studentName} | ${studentClass}`;
 
         // Helper HTML pecahan vertikal rapi
         function frac(num, den) {
@@ -1150,6 +1418,118 @@
         const TOTAL_TIME_SEC = 75 * 60; // Durasi Subtes Matematika: 75 menit
         let currentAnswers = {};
 
+        // -------------------------------------------------------------
+        // SISTEM ANTI-CHEATING OPSI A (Fullscreen + Deteksi Pindah Tab + Anti-Copy)
+        // -------------------------------------------------------------
+        let isTestActive = false;
+        let wasFullscreen = false;
+        let tabSwitchCount = parseInt(localStorage.getItem('cbt_mtsalakbar_mtk_tabViol') || '0', 10);
+        let fsExitCount = parseInt(localStorage.getItem('cbt_mtsalakbar_mtk_fsViol') || '0', 10);
+        let pendingTabWarning = false;
+        let leaveGraceTimer = null;
+
+        function isInFullscreen() {
+            return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+        }
+
+        function enterFullscreen() {
+            const el = document.documentElement;
+            try {
+                const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+                if (req) {
+                    const p = req.call(el);
+                    if (p && typeof p.then === 'function') {
+                        p.then(() => { wasFullscreen = true; }).catch(() => {});
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function exitFullscreenSafe() {
+            try {
+                if (isInFullscreen()) {
+                    const ex = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+                    if (ex) ex.call(document);
+                }
+            } catch (_) {}
+        }
+
+        function showCheatWarning(reason) {
+            const totalViol = tabSwitchCount + fsExitCount;
+            document.getElementById('testScreen').classList.add('blurred-cheat');
+            document.getElementById('cheatBadgeText').innerText = `PERINGATAN PELANGGARAN KE-${totalViol}`;
+            if (reason === 'tab') {
+                document.getElementById('cheatTitle').innerText = 'Terdeteksi Berpindah Tab / Aplikasi!';
+                document.getElementById('cheatDesc').innerText =
+                    `Sistem mencatat kamu meninggalkan halaman ujian (Pindah Tab: ${tabSwitchCount}x). Aktivitas ini terekam otomatis dan akan dilaporkan ke panitia ujian.`;
+            } else {
+                document.getElementById('cheatTitle').innerText = 'Mode Layar Penuh Terkeluar!';
+                document.getElementById('cheatDesc').innerText =
+                    `Kamu keluar dari mode layar penuh (Tercatat: ${fsExitCount}x). Klik tombol di bawah untuk kembali ke mode layar penuh dan melanjutkan ujian.`;
+            }
+            document.getElementById('cheatWarningModal').classList.add('open');
+        }
+
+        function dismissCheatWarning() {
+            document.getElementById('cheatWarningModal').classList.remove('open');
+            document.getElementById('testScreen').classList.remove('blurred-cheat');
+            enterFullscreen();
+        }
+
+        function formatPelanggaranText() {
+            if (tabSwitchCount === 0 && fsExitCount === 0) return 'Aman (0)';
+            const parts = [];
+            if (tabSwitchCount > 0) parts.push(`${tabSwitchCount}x Pindah Tab`);
+            if (fsExitCount > 0) parts.push(`${fsExitCount}x Keluar Fullscreen`);
+            return parts.join(', ');
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!isTestActive || isSubmitting) return;
+            if (document.hidden) {
+                // Jeda 1.5 detik agar notifikasi HP sekilas tidak salah hitung
+                clearTimeout(leaveGraceTimer);
+                leaveGraceTimer = setTimeout(() => {
+                    if (document.hidden && isTestActive && !isSubmitting) {
+                        tabSwitchCount++;
+                        localStorage.setItem('cbt_mtsalakbar_mtk_tabViol', String(tabSwitchCount));
+                        pendingTabWarning = true;
+                    }
+                }, 1500);
+            } else {
+                clearTimeout(leaveGraceTimer);
+                if (pendingTabWarning) {
+                    pendingTabWarning = false;
+                    showCheatWarning('tab');
+                }
+            }
+        });
+
+        function onFullscreenChange() {
+            if (isInFullscreen()) {
+                wasFullscreen = true;
+                return;
+            }
+            if (wasFullscreen && isTestActive && !isSubmitting && !document.hidden) {
+                fsExitCount++;
+                localStorage.setItem('cbt_mtsalakbar_mtk_fsViol', String(fsExitCount));
+                showCheatWarning('fullscreen');
+            }
+        }
+        document.addEventListener('fullscreenchange', onFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+        // Blokir klik kanan & copy teks soal selama ujian berlangsung
+        document.addEventListener('contextmenu', (e) => {
+            if (isTestActive) e.preventDefault();
+        });
+        document.addEventListener('copy', (e) => {
+            if (isTestActive) e.preventDefault();
+        });
+        document.addEventListener('cut', (e) => {
+            if (isTestActive) e.preventDefault();
+        });
+
         window.addEventListener('load', () => {
             if (localStorage.getItem('cbt_mtsalakbar_mtk_endTime')) {
                 resumeTest();
@@ -1159,6 +1539,8 @@
         function startTest() {
             document.getElementById('preparationScreen').style.display = 'none';
             document.getElementById('testScreen').style.display = 'flex';
+            isTestActive = true;
+            enterFullscreen();
             
             buildTestUI();
             
@@ -1171,6 +1553,7 @@
         function resumeTest() {
             document.getElementById('preparationScreen').style.display = 'none';
             document.getElementById('testScreen').style.display = 'flex';
+            isTestActive = true;
             
             buildTestUI();
             
@@ -1183,13 +1566,13 @@
                     if (finalQuestions[i].type === 'pg' && ans !== '') {
                         const radio = document.getElementById(`q${i}_opt${ans}`);
                         if (radio) radio.checked = true;
-                        document.getElementById(`nav_box_${i}`).classList.add('answered');
+                        setNavAnsweredState(i, true);
                     } else if (finalQuestions[i].type === 'pg_kompleks' && Array.isArray(ans) && ans.length > 0) {
                         ans.forEach(val => {
                             const cb = document.getElementById(`q${i}_opt${val}`);
                             if (cb) cb.checked = true;
                         });
-                        document.getElementById(`nav_box_${i}`).classList.add('answered');
+                        setNavAnsweredState(i, true);
                     } else if (finalQuestions[i].type === 'tabel_bs' && Array.isArray(ans) && ans.length > 0) {
                         ans.forEach((val, statementIndex) => {
                             if (val !== null && val !== undefined) {
@@ -1201,19 +1584,50 @@
                         for (let k = 0; k < finalQuestions[i].statements.length; k++) {
                             if (ans[k] === null || ans[k] === undefined) allAnswered = false;
                         }
-                        if (allAnswered) document.getElementById(`nav_box_${i}`).classList.add('answered');
+                        if (allAnswered) setNavAnsweredState(i, true);
                     }
                 }
             }
             startTimerInterval();
         }
 
+        function setNavAnsweredState(index, isAnswered) {
+            const hEl = document.getElementById(`nav_h_${index}`);
+            const gEl = document.getElementById(`nav_box_${index}`);
+            if (isAnswered) {
+                if (hEl) hEl.classList.add('answered');
+                if (gEl) gEl.classList.add('answered');
+            } else {
+                if (hEl) hEl.classList.remove('answered');
+                if (gEl) gEl.classList.remove('answered');
+            }
+        }
+
+        function openGridModal() {
+            let answeredCount = 0;
+            for (let i = 0; i < finalQuestions.length; i++) {
+                if (!isQuestionUnanswered(finalQuestions[i], currentAnswers[i])) answeredCount++;
+            }
+            document.getElementById('gridProgressText').innerText = `Terjawab: ${answeredCount} / ${totalQuestions} Soal`;
+            document.getElementById('gridModal').classList.add('open');
+        }
+
+        function closeGridModal() {
+            document.getElementById('gridModal').classList.remove('open');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitConfirmModal').classList.remove('open');
+        }
+
         function buildTestUI() {
             const container = document.getElementById('questionsContainer');
             const grid = document.getElementById('navGrid');
+            const horiz = document.getElementById('navHorizontal');
             
             let htmlQuestions = '';
             let htmlGrid = '';
+            let htmlHoriz = '';
 
             finalQuestions.forEach((q, index) => {
                 const no = index + 1;
@@ -1293,10 +1707,12 @@
                     </div>
                 `;
 
-                htmlGrid += `<div class="nav-box" id="nav_box_${index}" onclick="jumpToQuestion(${index})">${no}</div>`;
+                htmlHoriz += `<button type="button" class="nav-circle" id="nav_h_${index}" onclick="jumpToQuestion(${index})">${no}</button>`;
+                htmlGrid += `<button type="button" class="nav-box" id="nav_box_${index}" onclick="jumpToQuestion(${index}); closeGridModal();">${no}</button>`;
             });
 
             container.innerHTML = htmlQuestions;
+            horiz.innerHTML = htmlHoriz;
             grid.innerHTML = htmlGrid;
             
             showQuestion(0);
@@ -1315,7 +1731,9 @@
 
             if (timeLeft <= 0) {
                 clearInterval(timerInterval);
-                document.getElementById('timeDisplay').innerText = '00:00';
+                document.getElementById('timerHour').innerText = '00';
+                document.getElementById('timerMin').innerText = '00';
+                document.getElementById('timerSec').innerText = '00';
                 autoSubmit();
                 return;
             }
@@ -1326,24 +1744,35 @@
                 document.getElementById('timerBox').classList.remove('warning');
             }
 
-            const minutes = Math.floor(timeLeft / 60);
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
             const seconds = timeLeft % 60;
-            document.getElementById('timeDisplay').innerText =
-                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timerHour').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('timerMin').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('timerSec').innerText = seconds.toString().padStart(2, '0');
         }
 
         function showQuestion(index) {
             document.querySelectorAll('.question-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-circle').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-box').forEach(el => el.classList.remove('active'));
             
             document.getElementById(`question_box_${index}`).classList.add('active');
-            document.getElementById(`nav_box_${index}`).classList.add('active');
+            const activeH = document.getElementById(`nav_h_${index}`);
+            const activeG = document.getElementById(`nav_box_${index}`);
+            if (activeH) {
+                activeH.classList.add('active');
+                activeH.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+            if (activeG) activeG.classList.add('active');
             
             currentIndex = index;
             
             document.getElementById('btnPrev').disabled = (currentIndex === 0);
             document.getElementById('btnNext').disabled = (currentIndex === finalQuestions.length - 1);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const scrollBody = document.getElementById('cbtScrollBody');
+            if (scrollBody) scrollBody.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function navigateQuestion(dir) {
@@ -1359,7 +1788,7 @@
             const selected = document.querySelector(`input[name="question_${index}"]:checked`);
             if (selected) {
                 currentAnswers[index] = selected.value;
-                document.getElementById(`nav_box_${index}`).classList.add('answered');
+                setNavAnsweredState(index, true);
                 localStorage.setItem('cbt_mtsalakbar_mtk_answers', JSON.stringify(currentAnswers));
             }
         }
@@ -1370,11 +1799,7 @@
             checkedBoxes.forEach(cb => vals.push(parseInt(cb.value, 10)));
             currentAnswers[index] = vals;
             
-            if (vals.length > 0) {
-                document.getElementById(`nav_box_${index}`).classList.add('answered');
-            } else {
-                document.getElementById(`nav_box_${index}`).classList.remove('answered');
-            }
+            setNavAnsweredState(index, vals.length > 0);
             localStorage.setItem('cbt_mtsalakbar_mtk_answers', JSON.stringify(currentAnswers));
         }
 
@@ -1394,12 +1819,7 @@
             }
             
             currentAnswers[index] = ansArray;
-            
-            if (allAnswered) {
-                document.getElementById(`nav_box_${index}`).classList.add('answered');
-            } else {
-                document.getElementById(`nav_box_${index}`).classList.remove('answered');
-            }
+            setNavAnsweredState(index, allAnswered);
             localStorage.setItem('cbt_mtsalakbar_mtk_answers', JSON.stringify(currentAnswers));
         }
 
@@ -1426,9 +1846,8 @@
                 ? `Masih ada ${unanswered} soal Matematika yang belum dijawab lengkap. Yakin ingin menyelesaikan seluruh ujian?`
                 : 'Kamu sudah menjawab semua 30 soal Matematika. Yakin ingin mengumpulkan sekarang?';
                 
-            if (confirm(msg)) {
-                processSubmission(false);
-            }
+            document.getElementById('submitConfirmText').innerText = msg;
+            document.getElementById('submitConfirmModal').classList.add('open');
         }
 
         function autoSubmit() {
@@ -1502,8 +1921,12 @@
         }
 
         function showCompletionScreen(durasiText, waktuText, isAutoTimeout) {
+            isTestActive = false;
+            exitFullscreenSafe();
             document.getElementById('loadingOverlay').style.display = 'none';
             document.getElementById('retryContainer').style.display = 'none';
+            document.getElementById('cheatWarningModal').classList.remove('open');
+            document.getElementById('testScreen').classList.remove('blurred-cheat');
             document.getElementById('resultContainer').style.display = 'block';
             document.getElementById('resNama').innerText = studentName;
             document.getElementById('resKelas').innerText = studentClass;
@@ -1517,6 +1940,8 @@
             localStorage.removeItem('cbt_mtsalakbar_mtk_endTime');
             localStorage.removeItem('cbt_mtsalakbar_mtk_answers');
             localStorage.removeItem('cbt_mtsalakbar_mtk_subId');
+            localStorage.removeItem('cbt_mtsalakbar_mtk_tabViol');
+            localStorage.removeItem('cbt_mtsalakbar_mtk_fsViol');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1533,6 +1958,8 @@
         async function processSubmission(isAutoTimeout) {
             if (isSubmitting) return;
             isSubmitting = true;
+            isTestActive = false;
+            clearTimeout(leaveGraceTimer);
 
             clearInterval(timerInterval);
             document.getElementById('testScreen').style.display = 'none';
@@ -1659,6 +2086,7 @@
                     durasi: durasiText,
                     jawaban_per_soal: jawabanPerSoal,
                     detail: detailText,
+                    pelanggaran: formatPelanggaranText(),
                     kat_1: kategoriTopikArr[0],
                     kat_2: kategoriTopikArr[1],
                     kat_3: kategoriTopikArr[2],
